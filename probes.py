@@ -101,7 +101,7 @@ def gate(X,Y):
     cheap,exact=Y[3000:].transpose(1,0,2)
     out=dict(cheap=cheap.mean(0).tolist(),exact=exact.mean(0).tolist(),weights=w.tolist())
     for name,score in scores.items():
-        take=np.argsort(-score,kind='stable')[:750]
+        take=np.argsort(-score)[:750]
         z=cheap.copy()
         z[take]=exact[take]
         z[take,3]+=cheap[take,3]
@@ -131,7 +131,8 @@ def run(root):
                     p=brute(*args)
                     rec=[]
                     for m in ([0,'exact'] if pat else methods):
-                        rng=np.random.default_rng(seed+300000) if str(m).startswith('m') else None
+                        if m=='m6': stream=np.random.default_rng(seed+300000)
+                        rng=stream if str(m).startswith('m') else None
                         t=time.perf_counter_ns()
                         q,work,peak=mc(*args,int(m[1:]),rng) if rng else solve(*args,m)
                         us=(time.perf_counter_ns()-t)/1000
@@ -159,4 +160,5 @@ def run(root):
 if __name__=='__main__':
     root=Path(sys.argv[1]); root.mkdir(parents=True)
     run(root)
+
 
