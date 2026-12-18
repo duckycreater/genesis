@@ -92,7 +92,7 @@ def metrics(q,y,p):
 
 def gate(X,Y):
     X=np.array(X,float)
-    sd=X[:3000].std(0); sd[0]=1
+    sd=X[:3000].std(0); sd[sd==0]=1
     X[:,1:]=(X[:,1:]-X[:3000,1:].mean(0))/sd[1:]
     train=X[:3000]; val=X[3000:]
     Y=np.array(Y)
@@ -135,7 +135,7 @@ def run(root):
                         t=time.perf_counter_ns()
                         q,work,peak=mc(*args,int(m[1:]),rng) if rng else solve(*args,m)
                         us=(time.perf_counter_ns()-t)/1000
-                        assert q.sum()==1 and (m!='exact' or np.array_equal(p,q))
+                        assert abs(q.sum()-1)<1e-14 and (m!='exact' or np.array_equal(p,q))
                         if m==0:
                             if pat=='ABCDEF':assert np.array_equal(p,q)
                             a,b=sorted(q)[-2:]
@@ -159,3 +159,4 @@ def run(root):
 if __name__=='__main__':
     root=Path(sys.argv[1]); root.mkdir(parents=True)
     run(root)
+
