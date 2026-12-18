@@ -137,7 +137,7 @@ def run(task,kind,seed,root,device='cuda'):
     record=dict(id=run_id,config=c,kind=kind,seed=seed,task=task,revision=git(),
                 manifest=digest(Path('DATA_MANIFEST.json')),protocol=digest(Path('protocol.json')),
                 torch=str(torch.__version__),device=device,cloud_usd=0,curves=[],steps=[])
-    last=task=='state'
+    last=task in ('state','terminal')
     sync=torch.cuda.synchronize
     try:
         random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)

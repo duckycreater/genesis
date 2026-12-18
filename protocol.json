@@ -103,5 +103,71 @@
     "dev_cases": 192,
     "prefix_targets": true
   },
-  "short_endpoint": "Follow-up at floor. Supervise each prefix. Score terminal perm only on 192 balanced unseen length-four sequences. Secondary 8 and 16, three paired seeds. Same stop rules. No confirmatory tests."
+  "short_endpoint": "Follow-up at floor. Supervise each prefix. Score terminal perm only on 192 balanced unseen length-four sequences. Secondary 8 and 16, three paired seeds. Same stop rules. No confirmatory tests.",
+  "terminal": {
+    "seed": [
+      19,
+      43,
+      71
+    ],
+    "models": [
+      "N"
+    ],
+    "d": 64,
+    "depth": 2,
+    "vocab": 16,
+    "batch": 128,
+    "context": 4,
+    "steps": 400,
+    "lr": 0.001,
+    "checkpoints": [
+      0,
+      50,
+      100,
+      200,
+      300,
+      400
+    ],
+    "dev_lengths": [
+      4,
+      8,
+      16
+    ],
+    "dev_cases": 192,
+    "prefix_targets": false
+  },
+  "extended": {
+    "seed": [
+      19,
+      43,
+      71
+    ],
+    "models": [
+      "B01",
+      "S"
+    ],
+    "d": 64,
+    "depth": 2,
+    "vocab": 16,
+    "batch": 128,
+    "context": 4,
+    "steps": 800,
+    "lr": 0.001,
+    "checkpoints": [
+      0,
+      100,
+      200,
+      400,
+      600,
+      800
+    ],
+    "dev_lengths": [
+      4,
+      8,
+      16
+    ],
+    "dev_cases": 192,
+    "prefix_targets": true
+  },
+  "followup": "Exploratory. N at length 4 final label only, same inputs, optimizer steps and schedule as short. B01 and S train for twice as many prefix-supervised steps to approximate N elapsed time. Report actual elapsed and all three seeds, no exact matching or confirmatory claim."
 }
