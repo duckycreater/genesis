@@ -1,0 +1,17 @@
+lm-B01-19 {'step': 120, 'inputs': 153600, 'targets': 153600, 'train_s': 1.3058237000368536, 'dev': {'text': [8.05291976928711, 0.06953125], 'code': [8.282456970214843, 0.00625]}, 'eval_s': 0.01668580004479736, 'save_s': 0.035378600005060434}
+lm-A-19 {'step': 120, 'inputs': 153600, 'targets': 153600, 'train_s': 1.9771139005897567, 'dev': {'text': [8.091239166259765, 0.06953125], 'code': [8.331144714355469, 0.005859375]}, 'eval_s': 0.016701499931514263, 'save_s': 0.03900440002325922}
+lm-S-19 {'step': 120, 'inputs': 153600, 'targets': 153600, 'train_s': 1.9277351999189705, 'dev': {'text': [8.102906799316406, 0.06953125], 'code': [8.337348937988281, 0.005859375]}, 'eval_s': 0.015247599920257926, 'save_s': 0.040091400034725666}
+lm-R-19 {'step': 120, 'inputs': 153600, 'targets': 153600, 'train_s': 12.258655100129545, 'dev': {'text': [8.850117874145507, 0.029296875], 'code': [8.923512649536132, 0.001953125]}, 'eval_s': 0.03479740000329912, 'save_s': 0.04469209990929812}
+lm-N-19 {'step': 120, 'inputs': 153600, 'targets': 153600, 'train_s': 8.888664800208062, 'dev': {'text': [8.88341827392578, 0.017578125], 'code': [8.934497833251953, 0.00234375]}, 'eval_s': 0.03552300005685538, 'save_s': 0.04713740001898259}
+Traceback (most recent call last):
+  File "E:\GENE\train.py", line 203, in <module>
+    for kind in c['models'][i:]+c['models'][:i]:run(task,kind,seed,root)
+  File "E:\GENE\train.py", line 160, in run
+    scores=evaluate(net,dev,last,batch)
+  File "C:\Users\MINHDUC\AppData\Roaming\Python\Python310\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "E:\GENE\train.py", line 122, in evaluate
+    total+=F.cross_entropy(z.flatten(0,1),b.flatten(),reduction='sum').item()
+  File "C:\Users\MINHDUC\AppData\Roaming\Python\Python310\site-packages\torch\nn\functional.py", line 3494, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+RuntimeError: "nll_loss_forward_reduce_cuda_kernel_2d_index" not implemented for 'Int'

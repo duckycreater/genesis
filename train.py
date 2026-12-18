@@ -109,7 +109,7 @@ def lm_data(c,seed):
 def data(task,c,seed,device):
     pair,dev=(lm_data if task=='lm' else state_data)(c,seed)
     fingerprint=sha(b''.join(q.tobytes() for ab in [pair,*dev.values()] for q in ab))
-    move=lambda ab:tuple(torch.tensor(v,device=device) for v in ab)
+    move=lambda ab:tuple(torch.tensor(v,device=device,dtype=torch.long) for v in ab)
     return move(pair),{k:move(v) for k,v in dev.items()},fingerprint
 
 @torch.no_grad()
@@ -201,3 +201,4 @@ if __name__=='__main__':
         c=protocol[task]
         for i,seed in enumerate(c['seed']):
             for kind in c['models'][i:]+c['models'][:i]:run(task,kind,seed,root)
+

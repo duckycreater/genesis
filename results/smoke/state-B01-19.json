@@ -1,0 +1,54 @@
+{
+ "id": "state-B01-19",
+ "config": {
+  "seed": [
+   19,
+   43,
+   71
+  ],
+  "models": [
+   "B01",
+   "A",
+   "S",
+   "R",
+   "N"
+  ],
+  "d": 64,
+  "depth": 2,
+  "vocab": 16,
+  "batch": 128,
+  "context": 8,
+  "steps": 300,
+  "lr": 0.001,
+  "checkpoints": [
+   0,
+   50,
+   100,
+   200,
+   300
+  ],
+  "dev_lengths": [
+   8,
+   16,
+   32
+  ],
+  "dev_cases": 768
+ },
+ "kind": "B01",
+ "seed": 19,
+ "task": "state",
+ "revision": "3983aa98d7886ec1e24fa0c57b0b461b480b1bcc",
+ "manifest": "67d3a2a73c86d546df8cedc6e184043f63ae1ece8b822f27d42bf7066c3b10c3",
+ "protocol": "caf7bd45ca9593a36f986799902e866ec3fb77f05775613cf48a7f4a8ac62676",
+ "torch": "2.6.0+cu124",
+ "device": "cuda",
+ "cloud_usd": 0,
+ "curves": [],
+ "steps": [],
+ "data": "8312cfd2029869080515dbe3f985323b54b068054acb25c66342b84037245ce1",
+ "params": 107840,
+ "setup_s": 0.10481020004954189,
+ "status": "failed",
+ "trace": "Traceback (most recent call last):\n  File \"E:\\GENE\\train.py\", line 160, in run\n    scores=evaluate(net,dev,last,batch)\n  File \"C:\\Users\\MINHDUC\\AppData\\Roaming\\Python\\Python310\\site-packages\\torch\\utils\\_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n  File \"E:\\GENE\\train.py\", line 122, in evaluate\n    total+=F.cross_entropy(z.flatten(0,1),b.flatten(),reduction='sum').item()\n  File \"C:\\Users\\MINHDUC\\AppData\\Roaming\\Python\\Python310\\site-packages\\torch\\nn\\functional.py\", line 3494, in cross_entropy\n    return torch._C._nn.cross_entropy_loss(\nRuntimeError: \"nll_loss_forward_reduce_cuda_kernel_2d_index\" not implemented for 'Int'\n",
+ "wall_s": 0.12115479994099587
+}
