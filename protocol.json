@@ -6,5 +6,6 @@
  "state_endpoint":"S3 final permutation balanced accuracy at length 16 vs A. IID length 8 and 4x length 32 secondary. New split required for confirmation. If all at chance, simplify on dev.",
  "lm_endpoint":"Final dev nats per token by domain and .85 text .15 code weighted. Random crops with replacement. Identical batches per seed. No quality crossing claims.",
  "stop":"Hard correctness failure or nonfinite gradient stops affected runs. No scaling. Single local GPU only.",
- "precision":"fp32 without TF32. CPU FP64 atol 1e-8 rtol 1e-6. FP32 atol 1e-5 rtol 1e-4. Log max absolute differences by length."
+ "precision":"fp32 without TF32, R/N scan accumulation in fp64 after gradient audit. CPU FP64 atol 1e-8 rtol 1e-6. FP32 atol 1e-5 rtol 1e-4. Log max absolute differences by length."
 }
+

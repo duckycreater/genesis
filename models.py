@@ -72,7 +72,11 @@ class State(nn.Module):
     def forward(self,x,valid,reset,state,serial):
         a,u=self.factors(x,valid,reset)
         if state is None:state=torch.zeros_like(u[:,0])
-        h=(sequential if serial else scan)(a,u,state)
+        fn=sequential if serial else scan
+        if self.b>1 and x.dtype==torch.float32:
+            h=fn(a.double(),u.double(),state.double()).float()
+        else:
+            h=fn(a,u,state)
         return h.flatten(2),h[:,-1].clone()
 
 
@@ -157,3 +161,4 @@ class Model(nn.Module):
         col=lambda x:None if x is None else x[:,None]
         z,new=self.forward(col(ids),col(valid),col(reset),state)
         return z[:,0],new
+

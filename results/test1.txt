@@ -1,0 +1,149 @@
+cpu 1 max abs 0.0
+cpu 2 max abs 0.0
+cpu 3 max abs 0.0
+cpu 7 max abs 8.881784197001252e-16
+cpu 31 max abs 2.220446049250313e-15
+cpu 128 max abs 3.552713678800501e-15
+cpu 257 max abs 4.440892098500626e-15
+cpu 2048 max abs 6.217248937900877e-15
+.cuda 1 max abs 0.0
+cuda 2 max abs 0.0
+cuda 3 max abs 2.384185791015625e-07
+cuda 7 max abs 2.384185791015625e-07
+cuda 31 max abs 1.430511474609375e-06
+cuda 128 max abs 1.9073486328125e-06
+cuda 257 max abs 1.7881393432617188e-06
+cuda 2048 max abs 2.86102294921875e-06
+..........FF.overfit B01 2.7670924260888925 0.17306684884896154
+.overfit A 2.789866078353327 0.1596063555009439
+.overfit S 2.788042428105676 0.15561492948912672
+.overfit R 2.8010715281320135 0.15523768102570323
+.overfit N 2.765432579947881 0.2176408724796203
+..
+================================== FAILURES ===================================
+_____________________________ test_model[cuda-R] ______________________________
+
+kind = 'R', device = 'cuda'
+
+    @pytest.mark.parametrize('kind',kinds)
+    @pytest.mark.parametrize('device',['cpu','cuda'])
+    def test_model(kind,device):
+        dtype=torch.float64 if device=='cpu' else torch.float32
+        tol=dict(atol=1e-8,rtol=1e-6) if device=='cpu' else dict(atol=1e-5,rtol=1e-4)
+        def close(a,b):torch.testing.assert_close(a,b,**tol)
+        net=Model(kind,16,2,32).to(device=device,dtype=dtype)
+        x=torch.randint(32,(2,17),device=device)
+        z=net(x)[0]
+        assert z.shape==(2,17,32) and torch.isfinite(z).all()
+        close(z,net(x.flip(0))[0].flip(0))
+        close(z[:1],net(x[:1])[0])
+        close(z[:,:6],net(torch.cat((x[:,:6],x[:,6:]^7),1))[0][:,:6])
+        valid=torch.ones_like(x,dtype=torch.bool)
+        valid[0,3:5]=False; valid[1,-1]=False
+        reset=torch.zeros_like(valid); reset[0,6]=True;reset[1,8]=True
+        with pytest.raises(ValueError):net(x,valid,~valid)
+        packed=net(x,valid,reset)[0]
+        close(packed[0,6:],net(x[:1,6:])[0][0])
+        close(packed[1,8:-1],net(x[1:,8:-1])[0][0])
+        close(packed[0,5],net(x[:1,[0,1,2,5]])[0][0,-1])
+        for masks,expected in [((valid,reset),packed),((torch.ones_like(valid),torch.zeros_like(reset)),z)]:
+            v,r=masks
+            pre,s=net(x[:,:3],v[:,:3],r[:,:3])
+            pieces=[pre]
+            for j in range(3,17):
+                out,s=net.step(x[:,j],s,v[:,j],r[:,j])
+                pieces.append(out[:,None])
+            close(torch.cat(pieces,1)[v],expected[v])
+        g=torch.autograd.grad(packed[valid].sum(),tuple(net.parameters()))
+        ref=net(x,valid,reset,serial=True)[0]
+        close(ref,packed)
+        grads=torch.autograd.grad(ref[valid].sum(),tuple(net.parameters()))
+        for a,b in zip(g,grads):
+            assert a.isfinite().all()
+>           close(a,b)
+
+test_core.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+a = tensor([[ 5.0383e+00,  1.0077e+01,  6.5191e+00,  1.1059e+01, -1.7703e+01,
+         -1.0801e+00, -1.0645e+01,  4.4295e+...-01,
+          3.2720e+00, -2.4490e-01, -8.4531e+00,  4.2450e-01,  2.6624e-01,
+         -5.6492e+00]], device='cuda:0')
+b = tensor([[ 5.0383e+00,  1.0077e+01,  6.5191e+00,  1.1059e+01, -1.7703e+01,
+         -1.0801e+00, -1.0645e+01,  4.4295e+...-01,
+          3.2720e+00, -2.4490e-01, -8.4531e+00,  4.2449e-01,  2.6624e-01,
+         -5.6492e+00]], device='cuda:0')
+
+>   def close(a,b):torch.testing.assert_close(a,b,**tol)
+E   AssertionError: Tensor-likes are not close!
+E   
+E   Mismatched elements: 3 / 512 (0.6%)
+E   Greatest absolute difference: 0.00010395050048828125 at index (4, 6) (up to 1e-05 allowed)
+E   Greatest relative difference: 0.001068787183612585 at index (2, 15) (up to 0.0001 allowed)
+
+test_core.py:39: AssertionError
+_____________________________ test_model[cuda-N] ______________________________
+
+kind = 'N', device = 'cuda'
+
+    @pytest.mark.parametrize('kind',kinds)
+    @pytest.mark.parametrize('device',['cpu','cuda'])
+    def test_model(kind,device):
+        dtype=torch.float64 if device=='cpu' else torch.float32
+        tol=dict(atol=1e-8,rtol=1e-6) if device=='cpu' else dict(atol=1e-5,rtol=1e-4)
+        def close(a,b):torch.testing.assert_close(a,b,**tol)
+        net=Model(kind,16,2,32).to(device=device,dtype=dtype)
+        x=torch.randint(32,(2,17),device=device)
+        z=net(x)[0]
+        assert z.shape==(2,17,32) and torch.isfinite(z).all()
+        close(z,net(x.flip(0))[0].flip(0))
+        close(z[:1],net(x[:1])[0])
+        close(z[:,:6],net(torch.cat((x[:,:6],x[:,6:]^7),1))[0][:,:6])
+        valid=torch.ones_like(x,dtype=torch.bool)
+        valid[0,3:5]=False; valid[1,-1]=False
+        reset=torch.zeros_like(valid); reset[0,6]=True;reset[1,8]=True
+        with pytest.raises(ValueError):net(x,valid,~valid)
+        packed=net(x,valid,reset)[0]
+        close(packed[0,6:],net(x[:1,6:])[0][0])
+        close(packed[1,8:-1],net(x[1:,8:-1])[0][0])
+        close(packed[0,5],net(x[:1,[0,1,2,5]])[0][0,-1])
+        for masks,expected in [((valid,reset),packed),((torch.ones_like(valid),torch.zeros_like(reset)),z)]:
+            v,r=masks
+            pre,s=net(x[:,:3],v[:,:3],r[:,:3])
+            pieces=[pre]
+            for j in range(3,17):
+                out,s=net.step(x[:,j],s,v[:,j],r[:,j])
+                pieces.append(out[:,None])
+            close(torch.cat(pieces,1)[v],expected[v])
+        g=torch.autograd.grad(packed[valid].sum(),tuple(net.parameters()))
+        ref=net(x,valid,reset,serial=True)[0]
+        close(ref,packed)
+        grads=torch.autograd.grad(ref[valid].sum(),tuple(net.parameters()))
+        for a,b in zip(g,grads):
+            assert a.isfinite().all()
+>           close(a,b)
+
+test_core.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+a = tensor([[ 2.7118e+00,  5.0517e+00,  1.1125e+00, -1.1570e+01,  5.2838e+00,
+         -4.2893e+00,  1.4210e+01,  1.1040e+...+01,
+          7.2114e+00, -7.3929e+00,  9.0583e+00, -1.3773e+00, -2.5829e+00,
+         -1.2103e+01]], device='cuda:0')
+b = tensor([[ 2.7118e+00,  5.0517e+00,  1.1125e+00, -1.1570e+01,  5.2838e+00,
+         -4.2893e+00,  1.4210e+01,  1.1040e+...+01,
+          7.2114e+00, -7.3929e+00,  9.0583e+00, -1.3773e+00, -2.5829e+00,
+         -1.2103e+01]], device='cuda:0')
+
+>   def close(a,b):torch.testing.assert_close(a,b,**tol)
+E   AssertionError: Tensor-likes are not close!
+E   
+E   Mismatched elements: 1 / 512 (0.2%)
+E   Greatest absolute difference: 3.0040740966796875e-05 at index (1, 1) (up to 1e-05 allowed)
+E   Greatest relative difference: 0.00019335532851982862 at index (1, 1) (up to 0.0001 allowed)
+
+test_core.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED test_core.py::test_model[cuda-R] - AssertionError: Tensor-likes are no...
+FAILED test_core.py::test_model[cuda-N] - AssertionError: Tensor-likes are no...
+2 failed, 18 passed in 10.69s
