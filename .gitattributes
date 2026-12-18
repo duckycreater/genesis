@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.csv -text
 *.png binary
+data.py -text
+*.json -text
+*.jsonl -text

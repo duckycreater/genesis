@@ -1,0 +1,58 @@
+spec: AI_Flagship_Genesis_v4.0.docx
+sha256: 8de3d0453c4dc82d2e2a5728c80064323b41fed4465d01a15f50669bdd615483
+scope: "V4 sections 1-109 as technical reference. The pasted user request governs execution."
+mission: "Maximize intelligence per total resource on held-out work"
+targets_only:
+  release: "2027-04-30"
+  independent_evaluation: "2027-05-31"
+  external: [Arena Text top 100, Artificial Analysis Intelligence Index top 100]
+  stretch: [90% frontier capability, 10x inference speed, 100x cost reduction]
+constraints:
+  backbone: non-Transformer candidates only
+  initialization: random
+  prohibited: [external weights, external distillation, frontier response substitution, hidden assistance, test tuning, private training data]
+  external_cloud_cap_usd: 4000
+  proposed_envelopes_usd: {hardware: 150, scale: 450, data: 250, main: 2400, evaluation: 450, reserve: 300}
+  stop_overrun_fraction: 0.20
+  separate_authorization: [paid resources, publication, destructive operations, release]
+  accounting: [search, preprocessing, failures, training, evaluation, deployment]
+  levels: [M0 model only, M1 deterministic tools, M2 bounded multi-action]
+tracks:
+  A: "C01 shared rank bank. Compare homogeneous and static routes, ranks, J and collapse."
+  B: "C02 ordered windows. Compare flat recurrence, SWAG, retrieval and B07 memory separately."
+  C: "D2 compare updated and fixed second query on frozen memory. E01-E04 then E05 E06 E09 E19, conditional E10."
+  D: "Genesis compare exact elimination, independent, bounded and sampling. S0 known meanings, S1 learned weights, S2 learned links."
+p0_defaults: {width: 256, depth: 4, context: 256, vocab: 8192, rank: 32, bases: 4, rounds: 1, windows: [8,32,128], memory: off}
+pilot_overrides: protocol.json
+test_policy:
+  partition: "Split by document, repository and structural group before cropping. Train-only tokenizer. Fresh confirmation after development."
+  controls: [B01, B02-A/S/R/N, feasible B03-B05 before strong comparisons, B06, B07, B08]
+  panels: [data, training work, elapsed time, parameters, inference budget, quality]
+  statistics: "Paired by seed and task family. Three seeds for screening, five fresh for confirmation where feasible. Report censoring and uncertainty."
+  stop: "No promotion with leakage, causality or gradient failure, invalid timing, fabricated evidence or unauthorized spend."
+gates_section_54:
+  G0: "Algebra, masks, reset, gradients and scan, license manifest, correct baselines. Unlock smoke."
+  G1: "Tiny overfit, stable pilot LM, forward/step parity and complete logs. Unlock track comparisons."
+  G2: "Repeated seeds, B01/B02, composition and recall, paired improvement plus LM guardrail. Apply 82 and 105 as applicable."
+  G3: "Multiple tiers, close controls, measured runtime and robust benefit. Three tiers for scaling. 3x compute-to-quality target plus corroboration. Smaller gains only support bounded pilot."
+  G4: "Target hardware and cost, capacity choice, nonfloor capability ladder, budget authorization."
+  G5: "Valid main checkpoint, frozen evaluation, accounting and no critical regression."
+  G6: "Reliable API, safety and rights, M0/M1/M2 and real work evidence. Release requires authorization."
+  G7: "Observed external assessment and actual rank if available."
+guardrails:
+  common_40_41: "Proposed <=0.05 nats/token regression vs B02 at matched compute, B01 separate, uncertainty required."
+  D2_82: "Preselect E06 macro +5 pp at equal GPU hours without higher inference cost per success OR >=20% cost saving to locked quality, final deficit <=1 pp. E19 <=2% NLL regression per domain."
+  Genesis_105: ">=20% lower cost per correct answer, deficit <=1 pp vs strongest dev baseline, <=2% per-domain E19 regression, E23 seeds. Transfer via scope and simulated units."
+  unresolved: "Intervals crossing decision thresholds remain inconclusive."
+dependencies:
+  WP00: setup
+  WP01: WP00
+  WP02_03: WP01 and G0
+  WP04: WP03
+  WP05: WP02 and WP03 and G1
+  WP05_G: optional after G1
+  WP06: G2
+  WP07: G3
+  WP08: G3 or G4 by domain
+  WP09: G4
+  WP10: G5 then G6
