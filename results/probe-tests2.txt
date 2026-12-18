@@ -1,0 +1,4 @@
+..min probability 0.12280440059996604 max error 1.2111422975635833e-11
+min probability 2.7966884558487123e-11 max error 9.890754881780595e-12
+.
+3 passed in 3.67s

@@ -1,0 +1,38 @@
+reference,url,scope,checked,level,reproduced
+G04,https://arxiv.org/abs/1211.4475,semiring counting,2026-12-19,metadata or abstract,no
+G03,https://arxiv.org/abs/1302.1534,bounded approximate elimination,2026-12-19,metadata or abstract,no
+G02,https://arxiv.org/abs/1302.3572,ordered elimination,2026-12-19,metadata or abstract,no
+G07,https://arxiv.org/abs/1511.02799,module composition,2026-12-19,metadata or abstract,no
+G01,https://arxiv.org/abs/1706.03762,attention baseline,2026-12-19,metadata or abstract,no
+G10,https://arxiv.org/abs/1805.08136,differentiable solver,2026-12-19,metadata or abstract,no
+G05,https://arxiv.org/abs/1805.10872,weighted logic,2026-12-19,metadata or abstract,no
+R08,https://arxiv.org/abs/2006.08381,program induction (updated arXiv title),2026-12-19,metadata or abstract,no
+G12,https://arxiv.org/abs/2102.11174,delta fast weights,2026-12-19,metadata or abstract,no
+G06,https://arxiv.org/abs/2107.12568,program spaces,2026-12-19,metadata or abstract,no
+R07,https://arxiv.org/abs/2203.15556,empirical dense scaling,2026-12-19,metadata or abstract,no
+R10,https://arxiv.org/abs/2206.07137,training priority,2026-12-19,metadata or abstract,no
+G09,https://arxiv.org/abs/2211.15661,in-context linear models,2026-12-19,metadata or abstract,no
+R06,https://arxiv.org/abs/2211.15841,sparse expert training,2026-12-19,metadata or abstract,no
+D08,https://arxiv.org/abs/2305.16264,repeated data,2026-12-19,metadata or abstract,no
+D10,https://arxiv.org/abs/2312.04927,associative recall,2026-12-19,metadata or abstract,no
+D06,https://arxiv.org/abs/2404.19737,multi-token targets,2026-12-19,metadata or abstract,no
+R01,https://arxiv.org/abs/2411.12537,signed transitions,2026-12-19,metadata or abstract,no
+R04 D03,https://arxiv.org/abs/2412.06464,gated delta updates,2026-12-19,metadata or abstract,no
+R03,https://arxiv.org/abs/2502.10297,reflection products,2026-12-19,metadata or abstract,no
+G08,https://arxiv.org/abs/2505.23683,curriculum,2026-12-19,metadata or abstract,no
+G11,https://arxiv.org/abs/2506.05233,test-time training,2026-12-19,metadata or abstract,no
+R05,https://arxiv.org/abs/2507.07955,segmentation,2026-12-19,metadata or abstract,no
+R02,https://arxiv.org/abs/2603.15569,complex recurrence,2026-12-19,metadata or abstract,no
+D04,https://arxiv.org/abs/2606.18206,loop stability,2026-12-19,metadata or abstract,no
+D05,https://arxiv.org/abs/2612.25599,loop depth,2026-12-19,metadata or abstract,no
+R14,https://github.com/openai/mle-bench,ML tasks,2026-12-19,project page,no
+R13,https://livecodebench.github.io/,coding tasks,2026-12-19,project page,no
+D01,https://nature.com/articles/s41586-023-06668-3,episodic composition,2026-12-19,metadata or abstract,no
+R09,https://proceedings.mlr.press/v235/dym24a.html,limits of canonicalization,2026-12-19,metadata or abstract,no
+D09,https://proceedings.mlr.press/v267/sun25h.html,test-time learning,2026-12-19,metadata or abstract,no
+R11,https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html,latent depth,2026-12-19,metadata or abstract,no
+D07,https://pubmed.ncbi.nlm.nih.gov/37271169/,program libraries,2026-12-19,metadata or abstract,no
+D02,https://tallinzen.net/media/papers/kim_linzen_2020_emnlp.pdf,structural splits,2026-12-19,metadata or abstract,no
+R12,https://www.swebench.com/,repository tasks,2026-12-19,project page,no
+R15,https://arxiv.org/abs/2605.10865,CAD benchmark lead (license pending),2026-12-19,metadata or abstract,no
+extra,https://arxiv.org/abs/2612.07223,bit-parallel simulation,2026-12-19,metadata or abstract,no

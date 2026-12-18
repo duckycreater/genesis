@@ -1,0 +1,13 @@
+..F
+================================== FAILURES ===================================
+____________________________ test_genesis_gradient ____________________________
+test_probes.py:63: in test_genesis_gradient
+    q,p=weighted(L,False),weighted(L,True)
+test_probes.py:58: in weighted
+    return torch.stack([rows[x,None] for x in range(4)])
+test_probes.py:58: in <listcomp>
+    return torch.stack([rows[x,None] for x in range(4)])
+E   KeyError: (0, None)
+=========================== short test summary info ===========================
+FAILED test_probes.py::test_genesis_gradient - KeyError: (0, None)
+1 failed, 2 passed in 3.47s
