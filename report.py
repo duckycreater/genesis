@@ -22,7 +22,7 @@ def matmul(r):
         b={'A':1,'S':1,'R':2,'N':4}[k]
         nodes=sum(T-2**j for j in range(int(np.log2(T))))
         mix=d*((b*b+b)*nodes+T*b+(16*T if k=='N' else 0))
-    return int(6*n*(c['depth']*(projection+mix)+d*c['vocab']*(1 if r['task']=='state' else T)))
+    return int(6*n*(c['depth']*(projection+mix)+d*c['vocab']*(1 if r['task'] in ('state','terminal') else T)))
 
 def energy(folder):
     with (folder/'power.csv').open() as f:
@@ -35,7 +35,7 @@ def energy(folder):
 def main():
     records=[]; resources=[]; groups=defaultdict(list)
     root=Path('results')
-    for folder in ['smoke','state','short']:
+    for folder in ['smoke','state','short','controls']:
         where=root/folder
         meter=energy(where)
         print(meter)
@@ -59,11 +59,13 @@ def main():
     headers=['task','model','seed','params','input','target','train_s','wall_s','steady_inputs_s','train_ms50','train_ms95','prefill_ms50','decode_ms50','decode_ms95','peak_MiB','train_product_GFLOP','dev']
     with (root/'metrics.csv').open('w',newline='') as f:
         w=csv.writer(f); w.writerow(headers)
-        for task in ['lm','state','short']:
+        for task in ['lm','state','short','terminal','extended']:
+            available=[k for k in kinds if (task,k) in groups]
             for kind,color in zip(kinds,colors):
+                if kind not in available:continue
                 runs=groups[task,kind]
                 assert len(runs)==(1 if task=='lm' else 3)
-                assert [r['data'] for r in runs]==[r['data'] for r in groups[task,'B01']]
+                assert [r['data'] for r in runs]==[r['data'] for r in groups[task,available[0]]]
                 for r in runs:
                     row=r['curves'][-1]
                     times=1000*np.array(r['steps'])[20:,3]
@@ -72,6 +74,7 @@ def main():
                 final=np.array([[r['curves'][-1]['dev'][k][int(task!='lm')] for k in dev] for r in runs])
                 if task!='lm':final*=100
                 print(task,kind,'mean',final.mean(0).round(4),'sd',final.std(0,ddof=int(len(runs)>1)).round(3),'train s',round(np.mean([r['curves'][-1]['train_s'] for r in runs]),2))
+                if task in ('terminal','extended'):continue
                 panels=[(ax[0,0],'text'),(ax[0,1],'code')] if task=='lm' else [(ax[1,0],'16')] if task=='state' else [(ax[1,1],'4')]
                 for chart,k in panels:
                     x=[v['targets']/1000 for v in runs[0]['curves']]
@@ -92,5 +95,17 @@ def main():
     ax[0,0].legend(ncols=3,frameon=False,fontsize=9)
     fig.suptitle('Development curves   /   LM uses one seed, S3 shows three seeds and their mean',fontsize=13)
     fig.savefig(root/'curves.png',dpi=140)
+    with (root/'stress/stress.csv').open() as f:records=list(csv.DictReader(f))
+    with (root/'stress_metrics.csv').open('w',newline='') as f:
+        w=csv.writer(f)
+        w.writerow(['model','length','seed19','seed43','seed71','mean','sample_sd','both_changed','both_insertion'])
+        for k in kinds:
+            for n in [8,16,32,128,256]:
+                rows=[r for r in records if r['model']==k and int(r['length'])==n]
+                assert [int(r['seed']) for r in rows[::384]]==[19,43,71]
+                y,b,p,q,u=np.array([[int(r[j]) for j in ['truth','changed_truth','original','changed','insertion']] for r in rows]).T
+                rates=100*(p==y).reshape(3,-1).mean(1)
+                w.writerow([k,n,*rates,rates.mean(),rates.std(ddof=1),100*((p==y)&(q==b)).mean(),100*((p==y)&(u==y)).mean()])
+
 
 if __name__=='__main__':main()

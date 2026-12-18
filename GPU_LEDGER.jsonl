@@ -1,3 +1,4 @@
 {"folder": "results\\smoke", "telemetry_s": 39.11199998855591, "gpu_j": 1211.5822930490972, "max_W": 54.42, "mean_util_pct": 59.006711409395976, "max_C": 68, "power_sha": "43d24c2dab8cf954b5bf2a4cc3752f049789b2b3cec21cf6e6e73ecb1440110c"}
 {"folder": "results\\state", "telemetry_s": 129.26799988746643, "gpu_j": 3957.913952237368, "max_W": 54.26, "mean_util_pct": 55.537525354969574, "max_C": 76, "power_sha": "7b0c1c615cc491f4399b300c9985d88f939a5a7728acc231461a75f268b77b0a"}
 {"folder": "results\\short", "telemetry_s": 113.5920000076294, "gpu_j": 2874.5898493361474, "max_W": 45.94, "mean_util_pct": 37.99076212471132, "max_C": 75, "power_sha": "c048bcdc379df91a3b3298e0e320aced9b3c6f48adb388577199d0691813d03a"}
+{"folder": "results\\controls", "telemetry_s": 92.89499998092651, "gpu_j": 1975.475490961075, "max_W": 44.0, "mean_util_pct": 35.6045197740113, "max_C": 75, "power_sha": "6631cbf9056636dab805ccf522b1d8ff4b1d460c509e05bd25af5cbe88e73172"}
