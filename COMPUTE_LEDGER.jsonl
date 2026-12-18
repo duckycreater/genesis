@@ -1,0 +1,15 @@
+{"boundary":"local only, USD 0 incremental external cloud across this session. No paid jobs or external publishing. CPU-only and development overhead has no power meter. Historical document costs unknown."}
+{"task":"environment","file":"results/environment.json","measured_s":0.898,"other_setup_s":null,"notes":"File search, OOXML extraction, web reference review, virtual environment preparation, imports and editing not individually metered"}
+{"task":"probe generator forensic check","config":"eight plausible sampling orders, seed 200156","elapsed_s":null,"device":"CPU"}
+{"task":"partial reconstruction","revision":"aad03dd","dir":"results/probes","shell_wall_s":4.1,"status":"failed, zero variance in length and exact float equality","device":"CPU"}
+{"task":"independent MC streams","revision":"13af417","dir":"results/rebuilt","elapsed_s":5.131,"device":"CPU","status":"complete, mismatched Monte Carlo rows"}
+{"task":"one MC stream per problem","revision":"ebdb615","dir":"results/stream","elapsed_s":4.904,"device":"CPU","status":"complete, selector discrepancy"}
+{"task":"alternate sort sensitivity","shell_wall_s":1.3,"status":"unresolved, alternative orders also differ","device":"CPU"}
+{"task":"table audit","elapsed_s":0.038,"tool":"audit.py","device":"CPU"}
+{"task":"data preparation","elapsed_s":[4.72,1.807],"status":"freeze and recheck, cached raw sources","device":"CPU"}
+{"task":"numerical tests","pytest_s":[10.69,8.72,3.47,3.67,9.57],"device":"CPU and GPU, no energy samples","logs":["test1.txt","test2.txt","probe-tests.txt","probe-tests2.txt","tests-final.txt"],"status":"initial gradient and unreachable state checks failed then fixed"}
+{"task":"symbolic packed solve","elapsed_s":[1.235,1.395,1.288],"device":"CPU","dirs":["packed","packed2","packed3"],"note":"same 3000 seeds across timing repeats"}
+{"task":"matched packed sampling control","elapsed_s":2.725,"device":"CPU","dir":"results/bit-control"}
+{"task":"all training, search, evaluation, failure and checkpoint telemetry","detail":["EXPERIMENT_REGISTRY.jsonl","GPU_LEDGER.jsonl","results/metrics.csv"],"completed":44,"failed":1,"model_wall_s":358.827,"wrapper_sample_s":374.867,"gpu_j_sampled":10019.562,"est_train_product_flop":9691512422400,"note":"overlapping boundaries, do not sum. No processor-wide energy, end-to-end FLOP counter or dollar valuation"}
+{"task":"serial intervention audit","elapsed_s":37.472,"device":"CPU","dir":"results/stress"}
+{"task":"analysis and integrity checks","device":"CPU","elapsed_s":null,"note":"report rendering, hashing, manual review and short diagnostic invocations not fully timed"}
