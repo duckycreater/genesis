@@ -1,0 +1,10 @@
+{
+ "stage":"WP01 exploratory development only, no promotion",
+ "lm":{"seed":[19],"models":["B01","A","S","R","N"],"d":64,"depth":2,"vocab":8192,"batch":20,"context":64,"steps":120,"lr":0.0003,"text":17,"dev_windows_per_domain":40,"checkpoints":[0,20,40,80,120]},
+ "state":{"seed":[19,43,71],"models":["B01","A","S","R","N"],"d":64,"depth":2,"vocab":16,"batch":128,"context":8,"steps":300,"lr":0.001,"checkpoints":[0,50,100,200,300],"dev_lengths":[8,16,32],"dev_cases":768},
+ "optimizer":"AdamW betas .9 .95 eps 1e-8 decay .1 matrices, norm clip 1, 5% linear warmup then cosine to .1",
+ "state_endpoint":"S3 final permutation balanced accuracy at length 16 vs A. IID length 8 and 4x length 32 secondary. New split required for confirmation. If all at chance, simplify on dev.",
+ "lm_endpoint":"Final dev nats per token by domain and .85 text .15 code weighted. Random crops with replacement. Identical batches per seed. No quality crossing claims.",
+ "stop":"Hard correctness failure or nonfinite gradient stops affected runs. No scaling. Single local GPU only.",
+ "precision":"fp32 without TF32. CPU FP64 atol 1e-8 rtol 1e-6. FP32 atol 1e-5 rtol 1e-4. Log max absolute differences by length."
+}

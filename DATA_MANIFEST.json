@@ -1,0 +1,105 @@
+{
+  "preprocess": "1f3cf7faf6e7bc29d39563b404aa13d8c92aeb13117fb46e6c885980b1a290de",
+  "tokenizer": "344148e6a1cb197a688d2555d2bffb0d745eeb2e6eae4f82ce58dc3884f2046b",
+  "records": [
+    {
+      "group": "1342",
+      "split": "train",
+      "domain": "text",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "source_sha": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "raw_bytes": 772386,
+      "bytes": 737951,
+      "processed_sha": "481927cea8ecc3031beada01ecea547c7e11e663ac8cc112d77737cd2abd709b",
+      "license": "Public domain US, historic English text only",
+      "notice": null,
+      "tokens": 175483,
+      "distinct": 6682,
+      "id_sha": "9d5362ced3efcf58ab725941ec68b66e66cf797541f503faaa8297188d3161ed"
+    },
+    {
+      "group": "click",
+      "split": "train",
+      "domain": "code",
+      "url": "https://raw.githubusercontent.com/pallets/click/8.1.7/src/click/core.py",
+      "source_sha": "8faa045ad1a01a76bc25aac3e96c615e6367c4b9df463c178256c173ef23afb5",
+      "raw_bytes": 114086,
+      "bytes": 114086,
+      "processed_sha": "8faa045ad1a01a76bc25aac3e96c615e6367c4b9df463c178256c173ef23afb5",
+      "license": "BSD-3-Clause",
+      "notice": [
+        "https://raw.githubusercontent.com/pallets/click/8.1.7/LICENSE.rst",
+        "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      ],
+      "tokens": 26472,
+      "distinct": 1816,
+      "id_sha": "cdf7b9fbc0b74268001a5bdacde76563e4250c7e16a9d480832a6677997883e9"
+    },
+    {
+      "group": "84",
+      "split": "dev",
+      "domain": "text",
+      "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+      "source_sha": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "raw_bytes": 448885,
+      "bytes": 421542,
+      "processed_sha": "2be500488f5bc382ceed0a1c7369fedf15cb26c1614a720d2ea798b37c8f963b",
+      "license": "Public domain US, historic English text only",
+      "notice": null,
+      "tokens": 114712,
+      "distinct": 5291,
+      "id_sha": "282262fce41a4a66894d3555752866a19b898c441a3402ba67d3c72988e6fb81"
+    },
+    {
+      "group": "flask",
+      "split": "dev",
+      "domain": "code",
+      "url": "https://raw.githubusercontent.com/pallets/flask/3.0.3/src/flask/app.py",
+      "source_sha": "efe961e9c223dbbae24c4d50d7c3a4d69e67399f2a62232ec7806d73aa3a98d7",
+      "raw_bytes": 60143,
+      "bytes": 60143,
+      "processed_sha": "efe961e9c223dbbae24c4d50d7c3a4d69e67399f2a62232ec7806d73aa3a98d7",
+      "license": "BSD-3-Clause",
+      "notice": [
+        "https://raw.githubusercontent.com/pallets/flask/3.0.3/LICENSE.txt",
+        "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+      ],
+      "tokens": 17293,
+      "distinct": 1404,
+      "id_sha": "6f2068d7b05d9c189ebb6fa4624154d9c083f2872c81e647724acc6e57128c1e"
+    },
+    {
+      "group": "11",
+      "split": "test",
+      "domain": "text",
+      "url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+      "source_sha": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "raw_bytes": 174311,
+      "bytes": 151100,
+      "processed_sha": "0693dc49fe8c4b6652f2307b26adc42c782f1e5d5c153a3577607f7c29df269f",
+      "license": "Public domain US, historic English text only",
+      "notice": null,
+      "tokens": 45519,
+      "distinct": 2835,
+      "id_sha": "8df5a4751f9a828fdf6632ad217764169ecc53da786392a3c7a3223e46828a01"
+    },
+    {
+      "group": "jinja",
+      "split": "test",
+      "domain": "code",
+      "url": "https://raw.githubusercontent.com/pallets/jinja/3.1.4/src/jinja2/environment.py",
+      "source_sha": "c611649b13b4084480efa2a2e6dcf85d6abdcb31aefadd29f77242095055369b",
+      "raw_bytes": 61538,
+      "bytes": 61538,
+      "processed_sha": "c611649b13b4084480efa2a2e6dcf85d6abdcb31aefadd29f77242095055369b",
+      "license": "BSD-3-Clause",
+      "notice": [
+        "https://raw.githubusercontent.com/pallets/jinja/3.1.4/LICENSE.txt",
+        "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      ],
+      "tokens": 18092,
+      "distinct": 1327,
+      "id_sha": "c4580ee4e78ba60cbce1a356dc144a7569bad18549fee472c0204a0b939165bb"
+    }
+  ]
+}
