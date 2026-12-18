@@ -83,7 +83,10 @@ def state_data(c,seed):
     x=rng.integers(6,size=(c['steps']*c['batch'],c['context']))
     for row in x:
         while tuple(row) in banned:row[:]=rng.integers(6,size=len(row))
-    return (x+1,labels(x)[:,None]+8),dev
+    y=labels(x)[:,None]
+    if c.get('prefix_targets'):
+        y=np.stack([labels(x[:,:t]) for t in range(1,x.shape[1]+1)],1)
+    return (x+1,y+8),dev
 
 def lm_data(c,seed):
     assert sha((cache/'bpe.json').read_bytes())==manifest['tokenizer']
@@ -157,7 +160,7 @@ def run(task,kind,seed,root,device='cuda'):
                 record['steps'].append([i,loss,norm,duration])
             if i in c['checkpoints']:
                 t=clock()
-                scores=evaluate(net,dev,last,batch)
+                scores=evaluate(net,dev,task!="lm",batch)
                 if not np.isfinite(list(scores.values())).all():raise ArithmeticError('invalid dev')
                 row=dict(step=i,inputs=i*batch*c['context'],targets=i*batch*Y.shape[1],train_s=elapsed,dev=scores,eval_s=clock()-t)
                 record['curves'].append(row)
