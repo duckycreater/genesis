@@ -41,3 +41,39 @@ def test_discovery():
         if task in ['cycle','alias']:assert mismatch(learned,m) is None
         if task=='delayed':assert mismatch(learned,m)=='0'*15
         if task=='alias':assert len(h[1])==2
+
+def test_structural():
+    from .structural import build
+    import numpy as np
+    (x,y),dev=build(401,dict(steps=8,batch=128))
+    def answer(row):
+        k=row[0]-1
+        a=row[1:-1]
+        if k<3:
+            pairs=dict(zip(a[::2]-10,a[1::2]-20))
+            v=pairs[row[-1]-10]
+            return v if k!=2 else pairs[v]
+        if k==7:
+            ops=list(a-80)
+            def expr():
+                v=ops.pop()
+                if v<4:return v
+                if v==6:return -expr()
+                right=expr();left=expr()
+                return left+right if v==4 else left-right
+            return expr()%4
+        op=a-(30+10*(k-3))
+        if k==5:return min(5,sum(op==0))
+        if k==6:return int(np.digitize(sum((v-4)*.84**i for i,v in enumerate(op[::-1])),[-3,0,3]))
+        s=0
+        for v in op:
+            if k==3:s=v if v<4 else (s+[1,-1][v-4])%4
+            elif v==s or v==4:s=(s+1)%4
+            elif v==5:s=(s+2)%4
+        return s
+    past=set(map(tuple,x.reshape(-1,16)))
+    for a,b in dev.values():
+        assert not past.intersection(map(tuple,a))
+        past.update(map(tuple,a))
+    for a,b in [(x.reshape(-1,16),y.reshape(-1,1)),*dev.values()]:
+        assert np.array_equal(np.array([answer(row) for row in a])+110,b[:,0])
