@@ -1,0 +1,13 @@
+{
+  "purpose":"Exploratory development only, no gate change. Joint training on eight grammars with fresh programs and structurally withheld bigrams or templates.",
+  "models":["B01","S","N","Center","Map"],
+  "seeds":[103,211,307],
+  "tasks":["S3","C5","erase","branch","rewrite","nest","count","bind"],
+  "batch":128,"steps":512,"lr":0.001,"d":48,"depth":2,"vocab":96,"context":10,
+  "checkpoints":[0,32,64,128,256,384,512],
+  "dev_per_cell":192,"pilot_steps":64,"dev_seed":60913,
+  "metric":"Answer top-1 per task on new IID and structural dev. Equal-weight structural macro excluding S3 primary, per-family first observed 70% accuracy threshold, censor at final recorded step. Pair dataset within seed. Compare at common observed work/time via linear interpolation, no extrapolation.",
+  "stop":"Stop on any parity failure, nonfinite value or memory limit. After pilot discard a model only if both dev macros are at least 15 percentage points under every control and it takes over twice the fastest control step time. No additional tuning.",
+  "precision":"FP32. N, Center and Map use FP64 block scan. Candidate tests CPU float64 atol 1e-8 rtol 1e-6, GPU float32 atol 1e-5 rtol 1e-4.",
+  "lm":"Separately repeat the small Stage 1 LM setup with B01, A, N and Center, same NLL endpoints and dev documents. Two additional seeds 103 and 211. First use short frozen-checkpoint interventions. No test access."
+}
