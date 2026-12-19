@@ -1,5 +1,11 @@
 # Research decisions · 19 December 2026
 
+## Stage 6 decision
+
+**INCONCLUSIVE. G1 open. Stop architectural development of the tested mechanism.** The [Stage 5 audit](results/s6/audit/meta.json) reproduced the selected-branch findings. [Independent target draws](stage6/PLAN.md) confirmed four-label success across 216 related clean trials when twelve landmark correspondences were given. The same span failed outside its support. A supplied fixed symmetry matched its performance. The [review](stage6/REVIEW.md) identifies standard low-rank multi-task learning and affine alignment as sufficient explanations.
+
+The [blinded policy comparison](results/s6/report/lifetime.csv) gave 648/648 successes for each policy. Learned reuse took 269.04 ms against 146.18 ms raw, and consumed 5,760 source labels to save 5,184 target labels. Hidden changes defeated retention and semantic answers were constant. No new neural architecture was admitted. Preserve these falsification controls. Only new evidence on independently specified, economically matched tasks with non-degenerate semantic performance would reopen the case. [Full decision](stage6/REPORT.md).
+
 ## Stage 5 decision
 
 **INCONCLUSIVE. G1 open. No scaling.** The [decision packet](stage5/REPORT.md) distinguishes supplied-rule selection, bounded composition, fitted subprograms, rejection and predesigned basis expansion. [Prior art](stage5/REVIEW.md) and [contracts](stage5/CONTRACT.md) explain the assumptions. [Registry](results/s5/report/runs.csv) includes all 15 new random-initialization fits. [CPU replay](results/s5/report/replay.csv) verified 135 scores.
