@@ -122,3 +122,27 @@ def test_tables():
     for i,j in itertools.product(range(6),repeat=2):
         assert np.array_equal(table[:,j][table[:,i]],table[:,table[i,j]])
 
+
+@torch.no_grad()
+def test_consolidation():
+    from .consolidate import nearest,transitions,snapped
+    torch.manual_seed(19)
+    net=make('N',64,2,16,False)
+    x=torch.randint(1,7,(19,9))
+    c=torch.randn(6,64)
+    m=transitions(net,c)
+    path,pred=snapped(net,c,m,x,6)
+    h=None
+    block=net.blocks[0]
+    v=x[:,0:1]>0
+    for t in range(x.shape[1]):
+        a=block.norm(net.embed(x[:,t:t+1]))
+        z=block.mix(a,v,~v,h,True)[1].flatten(1)
+        assert torch.equal(nearest(z,c),path[:,t])
+        h=c[path[:,t]].view(len(x),16,4)
+    z=net.embed(x)+block.out(c[path])
+    l,r=block.up(block.norm2(z)).chunk(2,-1)
+    z=z+block.down(torch.nn.functional.silu(l)*r)
+    z,_=net.blocks[1](z,x>0,x<0,None,False,True)
+    assert torch.equal((net.norm(z)@net.embed.weight.T).argmax(-1)-8,pred)
+    assert not block.mix._forward_hooks

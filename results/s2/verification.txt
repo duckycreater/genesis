@@ -1,0 +1,3 @@
+32 trials, complete schedules, separated datasets, model, optimizer, work and power hashes OK
+154 dictionary fits checked against analytical operators
+Horizon arrays, finite actions and extraction controls OK
