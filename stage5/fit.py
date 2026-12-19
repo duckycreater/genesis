@@ -27,7 +27,7 @@ def main(root,mode):
         kinds=['B01','A']
     else:
         from .paths import episodes
-        c=dict(steps=160,batch=64,context=50,vocab=128,d=48,depth=2,lr=.001,checkpoints=[0,20,40,80,160])
+        c=dict(steps=160,batch=64,context=51,vocab=128,d=48,depth=2,lr=.001,checkpoints=[0,20,40,80,160])
         kinds=['B01','Follow','Role']
     for i,seed in enumerate(seeds):
         pair,dev=language(c,seed,sources) if mode=='lm' else episodes(c,seed)
