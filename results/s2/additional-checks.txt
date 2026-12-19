@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________________________________ test_tables _________________________________
+stage2\test_stage2.py:119: in test_tables
+    assert np.array_equal([oracle(np.array([k+1,*(list(row+offsets[k])),85])) for row in ops],targets(T,ops))
+stage2\test_stage2.py:119: in <listcomp>
+    assert np.array_equal([oracle(np.array([k+1,*(list(row+offsets[k])),85])) for row in ops],targets(T,ops))
+stage2\test_stage2.py:12: in oracle
+    for i in op:v=tuple(p[i][j] for j in v)
+stage2\test_stage2.py:12: in <genexpr>
+    for i in op:v=tuple(p[i][j] for j in v)
+E   IndexError: list index out of range
+=========================== short test summary info ===========================
+FAILED stage2/test_stage2.py::test_tables - IndexError: list index out of range
+1 failed, 1 passed, 13 deselected in 3.98s

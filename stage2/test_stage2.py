@@ -5,7 +5,7 @@ from train import table
 
 def oracle(row):
     k=int(row[0])-1
-    op=(row[1:9]-offsets[k]).tolist()
+    op=(row[1:-1]-offsets[k]).tolist()
     if k==0:
         p=list(itertools.permutations(range(3)))
         v=(0,1,2)
@@ -121,3 +121,4 @@ def test_tables():
     # Known right action in the exact S3 representation.
     for i,j in itertools.product(range(6),repeat=2):
         assert np.array_equal(table[:,j][table[:,i]],table[:,table[i,j]])
+
