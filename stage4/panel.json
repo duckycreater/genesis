@@ -1,0 +1,10 @@
+{
+ "seeds":[503,509,521],"pilot":499,
+ "models":["B01","A","Hard","Follow","Uniform","Random","Route"],
+ "struct":{"steps":320,"batch":128,"context":16,"vocab":128,"d":48,"depth":2,"lr":0.001,"checkpoints":[0,40,80,160,240,320]},
+ "data":"Stage 3 mixed grammars and Stage 1 LM train/dev only. LM 120 steps. New paired seeds, no tuning. Stage 3 public dev is for screening.",
+ "operator":"Recent valid position, most recent equal symbol, and that equal symbol's successor. Same three gathers for random frozen, uniform and learned controls. Fixed Follow uses just successor. Input identity equality supplied. Two blocks.",
+ "metrics":"Primary transfer: new key IDs on recall and overwritten binding, ordinary and first-key shift separately. 70% recall and binding first observed. English/code NLL thresholds 8.30/8.50. Paired input, estimated product work, training time and elapsed after initial validation. Mixed tasks also reported separately. No promotions.",
+ "stop":"Stop on correctness or nonfinite failure. Pilot 20 LM updates. Discard if both NLLs exceed both B01 and A by 0.30 and speed falls below half the faster reference. No tuning.",
+ "other":"CPU macros of length four. Compare exact uncompressed, fixed, random, frequent and full tables, including representation shifts and setup. Incomplete binary observations with no known latent state count, suffix depths 0-6, Bayesian online evidence vs fixed controls, threshold 0.9 for intervention. Active oracle separately. Development only."
+}
