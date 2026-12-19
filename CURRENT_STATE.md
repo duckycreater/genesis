@@ -1,56 +1,56 @@
-# Project Genesis | Stage 4 | 19 December 2026
+# Project Genesis | Stage 5 | 19 December 2026
 
-**INCONCLUSIVE. G1 remains open. No architecture promoted.** Local branch `research/stage4` began at `research/stage3` revision `0fe1264`. Section 54 of the V4.0 reference remains the gate definition. The pasted Stage 4 request governs this investigation. All prior experiments remain intact. See `git show 0fe1264:CURRENT_STATE.md` for the preceding state.
+**INCONCLUSIVE. G1 OPEN. No promoted architecture.** Local branch `research/stage5` from `research/stage4` at `b8b0cb5`. The current pasted research request governs execution. V4.0 section 54 remains the acceptance system. Original Genesis and D2 archives remain unavailable. No paid resources, external weights, publishing, scaling or frozen evaluation. External spend remains USD 0.
 
 ## Decision and next actions
 
-[Decision packet and challenge analysis](stage4/REPORT.md) · [Stage 1–3 synthesis, research review and candidate dispositions](stage4/SCREEN.md) · [Operator contracts](stage4/CONTRACT.md) · [Development panel](stage4/panel.json) · [Exploratory follow-up](stage4/FOLLOWUP.md) · [Decision history](RESEARCH_LEDGER.md)
+[Decision packet](stage5/REPORT.md) · [Protocol](stage5/PLAN.md) · [Post-inspection challenges](stage5/CHALLENGE.md) · [Literature and novelty](stage5/REVIEW.md) · [Mathematical contracts](stage5/CONTRACT.md) · [Research decisions](RESEARCH_LEDGER.md)
 
-1. Keep the Transformer B01 and recurrent A as broad controls. Retain Follow as a simple retrieval probe, Role for the effect of removing token content from routing, and Uniform for language speed. Reject a general architecture claim. Removing recall and binding from the shifted tasks reverses the apparent advantage. No evidence warrants combining the mechanisms or scaling them.
-2. Next test whether partial evidence identifies an unfamiliar binding rule. Change names and layout jointly, include conflicting evidence and rules outside the candidate set, and measure abstention, prediction loss, examples and update time. Compare explicit lookup, delta memory, a finite rule library, Follow and B01. Reserve naturally occurring nested code scopes for development transfer. This is a proposal. No score has been recorded for this joint test.
-3. Keep frozen evaluations sealed. No scaling, release, publication or cloud spending. All 56 Stage 4 trials began from random weights on the local laptop. External cloud spend remains USD 0. The original Genesis and D2 archives remain unavailable.
+1. Retain bounded program induction and internal graph extraction as diagnostics. Reject general promotion. Internal graph reuse solved related tasks after 16 examples, failed under reversed coordinates and cost more on first use. Simple frequency prediction beat suffix grouping on aggregate text and code loss. Unsignaled drift made confident repair unsafe.
+2. The most decisive next experiment is a locked task stream with hidden coordinate changes, held-out compositions, absent rules and fresh code scopes. Compare one identical grammar with no prior, a frozen library and an adaptive library. Include all acquisition and verification costs and old-task retention. No results for that prospective experiment exist.
+3. Keep prior evidence and all failures. Use a new output directory per rerun. Continue to reserve frozen sets for canonical promotion. No large training run is recommended.
 
-| Section 54 gate | Evidence |
+| Section 54 | Status |
 |---|---|
-| G0 | Implemented checks PASS. [73 tests](results/s4/tests.txt) and [448 CPU score checks](results/s4/report/replay.csv) passed. Formal independent review is outstanding. |
-| G1 | OPEN / INCONCLUSIVE. Short three-seed development runs and numerical checks are available. Stable P0-scale training, documented tiny-set overfit evidence for the candidate and independent review remain outstanding. |
-| G2 | INCONCLUSIVE. No joint language, code, composition and recall gain. D2 section 82 and Genesis section 105 remain unconfirmed. |
+| G0 | Implemented checks PASS. [93 regression tests](results/s5/tests.txt) and [135 score replays](results/s5/report/replay.csv). Independent review outstanding. |
+| G1 | OPEN / INCONCLUSIVE. No qualifying stable P0 candidate, complete candidate overfit record or formal independent review. |
+| G2 | INCONCLUSIVE. No general sample and cost advantage with language guardrails. D2 section 82 and Genesis section 105 remain unconfirmed. |
 | G3–G7 | BLOCKED by earlier gates. |
 
 ## Canonical records
 
-[Requirements](REQUIREMENTS.yaml) · [Original contract](CONTRACT.md) · [Source manifest](DATA_MANIFEST.json) · [Compute ledger](COMPUTE_LEDGER.jsonl) · Experiment registries for [Stage 1](EXPERIMENT_REGISTRY.jsonl), [Stage 2](results/s2/runs.csv), [Stage 3](results/s3/summary2/runs.csv) and [Stage 4](results/s4/report/runs.csv). Stage 4 entries include hashes, seeds, revisions, resource counts and paths to raw records. [Curves](results/s4/report/curves.csv), [common budgets](results/s4/report/matched.csv), [thresholds](results/s4/report/thresholds.csv) and [GPU telemetry](results/s4/report/meters.csv) share the trial identifiers.
+[Requirements](REQUIREMENTS.yaml) · [Original contract](CONTRACT.md) · [Original data](DATA_MANIFEST.json) · [Stage 5 data](stage5/sources.json) · [Compute ledger](COMPUTE_LEDGER.jsonl)
+
+The original per-stage experiment registries remain [Stage 1](EXPERIMENT_REGISTRY.jsonl), [Stage 2](results/s2/runs.csv), [Stage 3](results/s3/summary2/runs.csv), [Stage 4](results/s4/report/runs.csv). [Stage 5 neural registry](results/s5/report/runs.csv), [curves](results/s5/report/curves.csv), [matched comparisons](results/s5/report/matched.csv) and [GPU meters](results/s5/report/meters.csv) share seed and trial identifiers. The [decision packet](stage5/REPORT.md) links each CPU experiment and control to its raw results. Previous instructions remain available via `git show b8b0cb5:CURRENT_STATE.md` and earlier revisions named there.
 
 ## Reproduction in PowerShell 7
 
-Run from E:\GENE in the [recorded environment](results/environment.json) with Python 3.10, PyTorch 2.6.0+cu124, NumPy 1.26.4, pandas, Matplotlib and the existing project dependencies. Keep the local corpus and tokenizer cache matching the manifest. All 56 final weight archives (.npz) are versioned. The optimizer checkpoints (.pt) stay local. CPU replay uses the portable archives and original data. The challenge also checks local checkpoint hashes.
+Run from E:\GENE with the [recorded Windows environment](results/environment.json), Python 3.10, PyTorch 2.6.0+cu124, NumPy 1.26.4, scikit-learn 1.3.2, tokenizers, SciPy, pandas, threadpoolctl and Matplotlib. Reuse the pinned training-only BPE and original train/dev cache. The corpus helper checks existing content and fetches missing public development sources by URL. It fails on drift. Local .pt optimizer files and raw source cache remain excluded. The 15 versioned .npz files are sufficient with the data and associated JSON to reconstruct neural predictions.
 
 ```powershell
 git rev-parse HEAD
-$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
-python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py stage3/test_stage3.py stage4/test_stage4.py --tb=short
-python -m stage4.report "results/s4/check-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py stage3/test_stage3.py stage4/test_stage4.py stage5/test_stage5.py --tb=short
+python -m stage5.corpus
+python -m stage5.report "results/s5/check-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 ```
 
-For a fresh study use a new directory and run one GPU wrapper at a time. Check each pilot against [the stopping rule](stage4/panel.json) before continuing its panel. The Role follow-up was selected after the initial transfer probe. Run timings and energy depend on machine load.
+To repeat all experiments in a separate directory use these commands in order. Check each exit status before proceeding. GPU wrappers run sequentially. The scripts never require a frozen score.
 
 ```powershell
-$tag = 'repeat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-$out = "results/s4/$tag"
+$tag='repeat-'+(Get-Date -Format 'yyyyMMdd-HHmmss')
+$out="results/s5/$tag"
 New-Item -ItemType Directory -Path $out
-./stage4/run.ps1 "$tag/pilot" study pilot
-./stage4/run.ps1 "$tag/language" study lm
-./stage4/run.ps1 "$tag/mixed" study struct
-python -m stage4.reuse "$out/reuse"
-python -m stage4.evidence "$out/evidence"
-python -m stage4.transfer "$out/transfer"
-./stage4/run.ps1 "$tag/bench" bench
-./stage4/run.ps1 "$tag/role/pilot" study -Options @('pilot','role')
-./stage4/run.ps1 "$tag/role/language" study -Options @('lm','role')
-./stage4/run.ps1 "$tag/role/mixed" study -Options @('struct','role')
-python -m stage4.transfer "$out/role/transfer"
-python -m stage4.identify "$out/identify"
-python -m stage4.report "$out/report"
-python -m stage4.repair "$out/repair"
-python -m stage4.challenge "$out/challenge"
+./stage5/run.ps1 "$tag/language" fit lm
+./stage5/run.ps1 "$tag/text" text
+./stage5/run.ps1 "$tag/neural" fit struct
+python -m stage5.paths "$out/paths"
+python -m stage5.fold "$out/fold"
+python -m stage5.reuse "$out/reuse"
+python -m stage5.belief "$out/belief"
+python -m stage5.economy "$out/economy"
+python -m stage5.challenge "$out/challenge"
+python -m stage5.report "$out/report"
 ```
+
+Timing and GPU energy vary with load. The original path search overlapped part of neural training. The original full-run data identifiers are in the neural registry and raw files. The final report reads the original GPU meters as well as the CPU experiment tables to produce its figure.

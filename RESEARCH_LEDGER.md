@@ -1,5 +1,11 @@
 # Research decisions · 19 December 2026
 
+## Stage 5 decision
+
+**INCONCLUSIVE. G1 open. No scaling.** The [decision packet](stage5/REPORT.md) distinguishes supplied-rule selection, bounded composition, fitted subprograms, rejection and predesigned basis expansion. [Prior art](stage5/REVIEW.md) and [contracts](stage5/CONTRACT.md) explain the assumptions. [Registry](results/s5/report/runs.csv) includes all 15 new random-initialization fits. [CPU replay](results/s5/report/replay.csv) verified 135 scores.
+
+The three-step path was recovered with four examples, matching ordinary beam search. A source graph supplied reusable internal computations for two related branches. Coordinate reversal broke transfer. Compiled prefixes paid on repeat workloads but cost more on independent ones. Hidden drift led to 1,737 damaged correct outputs. Uniform-prior elimination explained much of the apparent learning advantage. Simple frequency mixing beat longest suffix on English and Python NLL. Retain the controls, reject a new foundational claim and test lifetime costs against source-free induction before further architecture work.
+
 ## Stage 4 decision
 
 **INCONCLUSIVE. G1 open. No scaling.** The [research screen](stage4/SCREEN.md) admitted finite composition, relational selection and predictive histories to controlled tests. [Operator contracts](stage4/CONTRACT.md) describe the assumptions. The [decision packet](stage4/REPORT.md) records all fifteen findings and the adversarial reassessment. [Stage 4 registry](results/s4/report/runs.csv) covers 56 fits. [CPU replay](results/s4/report/replay.csv) reproduced 448 development scores.

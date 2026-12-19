@@ -13,4 +13,3 @@ try {
     @{revision=(git rev-parse HEAD);module=$Module;args=$Options;seconds=$clock.Elapsed.TotalSeconds;exit=$status;cloud_usd=0} | ConvertTo-Json | Set-Content "$root/run.json"
 }
 exit $status
-
