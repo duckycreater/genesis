@@ -1,0 +1,20 @@
+# Stage 5 development protocol | 19 December 2026
+
+Starting at b8b0cb5. All evidence is exploratory. The V4.0 section 54 gates are unchanged. No final sets, scale-up, paid compute or publication. Paired seeds 601, 607, 613. Save failures in place. Keep all thresholds below fixed. Stop on contamination, nonfinite loss or parity failure.
+
+## What would count
+
+A supplied relation (L0) or a winning catalogue entry (L1) establishes no synthesis. Generate paths from operations (L2), test unseen path topologies (L3), induce a reusable subprogram with no supplied name (L4), detect unsupported outputs (L5), then change a representation following failure (L6). Report the designer's outer language in every case. A functional macro requires correct fresh predictions, a measurable saving and reuse outside the original instance. A broader discovery claim additionally needs transfer on real text or source code. Require an interaction control for any N2 claim.
+
+The shared hypothesis is that **refining a partition by predictive evidence** can both construct a computation and decide when to reuse its result. Group histories by a suffix, programs by agreement on observations, tasks by shared subexpressions, or inputs by tests with predictive value. A counterexample splits a group. Assess each realization separately. Compare against the simplest adequate established implementation. No presumption that all these operations belong in one model.
+
+## Order and endpoints
+
+1. E58 first. Reuse the Stage 4 language schedule from scratch for B01 and A. Score 40 fixed windows per document, macro-average by domain. Test a causal local empirical predictor with a fixed 0.2 share when a matching suffix exists, lengths 1 through 4, versus unigram, length one and disrupted links. No supervised fitting on development. Report paired NLL, accuracy, structure cost, timing, fixed-budget interpolation and controls on binding, entities, reuse, names and executable templates. Reject broad transfer if either domain loses or a simpler control explains it.
+2. E51. Train B01, Follow and Role on the same raw one-edge episodes, also test explicit lookup, finite selection and induced paths through three edges, layout and alphabet shifts, conflicting or missing support, and an unsupported rule. Report accuracy, calibration, abstention under 75% support agreement, and first observed 80% query accuracy over 0, 1, 2, 4, 8 and 16 examples. Compare neural models at their observed support budget only. No gold rule supplied at inference except an oracle.
+3. E52–53. Fit unknown conditional computations from pairs. Compare fixed, dense, learned partitions, hierarchical and dynamic structures. Measure generalization, description size, search, interventions and representation shift. Use small exact controls only. Separate discovery from post-fit compression.
+4. E54. Mine repeated operations from traces, charge induction, verification, allocation, lookup, execution and invalidation. Equal quality is mandatory. Report observed break-even over repeated blocks and total time under drift and low reuse. No inference-only economic claim.
+5. E55–56. Test valid substitutions and disagreement using evidence only. Report false alarms, corrected and damaged answers, adaptation, memory, NLL and calibration under ambiguity, corruption, missing rules and change. Reject automatic repair if it damages clean answers under plausible ambiguity.
+6. E57. Charge prior learning and library construction, compare scratch, shared, fine-tuning and meta-learning with related and unrelated sequences. First 90% accuracy on fresh queries, censor misses. Count retention and negative transfer. Reject general economy unless the advantage survives total cost and unrelated tasks.
+
+Use arithmetic proxies only where defined. Include interpreter and selection overhead in hardware timings. No mathematical distinction between a new name and an established algorithm. All language and task metrics are development observations. Per-seed outcomes take precedence over rounded averages.

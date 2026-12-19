@@ -1,0 +1,108 @@
+[
+  {
+    "domain": "text",
+    "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+    "group": "1342",
+    "split": "train",
+    "license": "Public domain US, historic English text only",
+    "notice": null,
+    "source_sha": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+    "id_sha": "9d5362ced3efcf58ab725941ec68b66e66cf797541f503faaa8297188d3161ed",
+    "tokens": 175483
+  },
+  {
+    "domain": "code",
+    "url": "https://raw.githubusercontent.com/pallets/click/8.1.7/src/click/core.py",
+    "group": "click",
+    "split": "train",
+    "license": "BSD-3-Clause",
+    "notice": [
+      "https://raw.githubusercontent.com/pallets/click/8.1.7/LICENSE.rst",
+      "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    ],
+    "source_sha": "8faa045ad1a01a76bc25aac3e96c615e6367c4b9df463c178256c173ef23afb5",
+    "id_sha": "cdf7b9fbc0b74268001a5bdacde76563e4250c7e16a9d480832a6677997883e9",
+    "tokens": 26472
+  },
+  {
+    "domain": "text",
+    "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+    "group": "84",
+    "split": "dev",
+    "license": "Public domain US, historic English text only",
+    "notice": null,
+    "source_sha": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+    "id_sha": "282262fce41a4a66894d3555752866a19b898c441a3402ba67d3c72988e6fb81",
+    "tokens": 114712,
+    "train_overlap16": 0
+  },
+  {
+    "domain": "code",
+    "url": "https://raw.githubusercontent.com/pallets/flask/3.0.3/src/flask/app.py",
+    "group": "flask",
+    "split": "dev",
+    "license": "BSD-3-Clause",
+    "notice": [
+      "https://raw.githubusercontent.com/pallets/flask/3.0.3/LICENSE.txt",
+      "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+    ],
+    "source_sha": "efe961e9c223dbbae24c4d50d7c3a4d69e67399f2a62232ec7806d73aa3a98d7",
+    "id_sha": "6f2068d7b05d9c189ebb6fa4624154d9c083f2872c81e647724acc6e57128c1e",
+    "tokens": 17293,
+    "train_overlap16": 0
+  },
+  {
+    "domain": "text",
+    "group": "98",
+    "split": "dev",
+    "license": "US public domain text",
+    "notice": null,
+    "url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
+    "source_sha": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784",
+    "id_sha": "2fcca2150739035b6378675fedc23a16a271e8b6291f82826f19e3d0de24391d",
+    "tokens": 225617,
+    "train_overlap16": 0
+  },
+  {
+    "domain": "text",
+    "group": "1661",
+    "split": "dev",
+    "license": "US public domain text",
+    "notice": null,
+    "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+    "source_sha": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+    "id_sha": "0f8e900f33cd61ddfa8af9f9e7f96d43c4d3040b3544741aa9484d3c0a394670",
+    "tokens": 166257,
+    "train_overlap16": 0
+  },
+  {
+    "domain": "code",
+    "group": "requests",
+    "split": "dev",
+    "license": "Apache-2.0",
+    "notice": [
+      "https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE",
+      "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    ],
+    "url": "https://raw.githubusercontent.com/psf/requests/v2.32.3/src/requests/models.py",
+    "source_sha": "938daba17cc2f2efce6a000f422f54e0c91f3bb8b8af615d6aabccaacb4f7a17",
+    "id_sha": "1f1e8f90154db6e122cf3dc2b77a10e01e5f3cef44c561b2faac9309d76fb34e",
+    "tokens": 10402,
+    "train_overlap16": 0
+  },
+  {
+    "domain": "code",
+    "group": "attrs",
+    "split": "dev",
+    "license": "MIT",
+    "notice": [
+      "https://raw.githubusercontent.com/python-attrs/attrs/23.2.0/LICENSE",
+      "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+    ],
+    "url": "https://raw.githubusercontent.com/python-attrs/attrs/23.2.0/src/attr/_make.py",
+    "source_sha": "2e7572d9ed07ca0a2a699927842d7dcfb2663adeea1a401a75fd8b6605952562",
+    "id_sha": "35f6f7aa0e6fef46bae990d55e88c8d1989ba231e2083cfee4ea8f6696c75b52",
+    "tokens": 30440,
+    "train_overlap16": 0
+  }
+]
