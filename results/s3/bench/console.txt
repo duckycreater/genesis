@@ -1,0 +1,5 @@
+B01 2
+A 4
+Delay 10
+Soft 21
+Hard 32

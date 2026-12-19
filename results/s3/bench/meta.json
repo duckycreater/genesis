@@ -1,0 +1,19 @@
+{
+ "seconds": 6.211210599984042,
+ "revision": "083608a193160431378ce9efda8566473f58d306",
+ "triton": false,
+ "capture": [
+  {
+   "kind": "Soft",
+   "graph": "dense eager fullgraph",
+   "seconds": 3.175077799940482,
+   "ok": true
+  },
+  {
+   "kind": "Hard",
+   "graph": "dense eager fullgraph",
+   "seconds": 0.06100069999229163,
+   "ok": true
+  }
+ ]
+}
