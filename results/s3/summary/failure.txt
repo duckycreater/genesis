@@ -1,0 +1,1 @@
+Report at 6efa247 failed in report.energy with IndexError while reading power draw. Last line of language/power.csv contained a timestamp only. Preserve original file. Retry in summary2 excludes the incomplete final record from trapezoidal integration.

@@ -2,7 +2,19 @@
 from .probes import loaded
 from .study import *
 from .structural import build
-from report import energy
+import csv,datetime
+def energy(p):
+    path=p/'power.csv'
+    rows=list(csv.reader(path.open()))[1:]
+    truncated=int(len(rows[-1])!=6)
+    if truncated:rows.pop()
+    assert all(len(r)==6 for r in rows)
+    t=np.array([datetime.datetime.strptime(r[0],'%Y/%m/%d %H:%M:%S.%f').timestamp() for r in rows])
+    w=np.array([float(r[1]) for r in rows])
+    return dict(folder=p.name,power_sha=digest(path),incomplete_last=truncated,telemetry_s=t[-1]-t[0],
+        gpu_j=float(np.trapz(w,t)),max_W=w.max(),mean_util_pct=np.mean([float(r[2]) for r in rows]),
+        max_C=max(int(r[3]) for r in rows))
+
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')

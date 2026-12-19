@@ -1,0 +1,2 @@
+kind,n,seed,steps,params,fit_s,train_wrong,native_s,extract_s,lookup_s,states,k,native_accuracy,native_path,extracted_accuracy,extracted_path,exact
+cycle,6,397,80,3489,2.8835223999340087,203,0.022718199994415045,0.012380699976347387,0.0011275999713689089,37,2,0.53570556640625,0.0,0.536529541015625,0.0,False
