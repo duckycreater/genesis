@@ -64,3 +64,56 @@ def test_rename_invariant_controller():
         return (i[:,:,1]>0).long()*(1+(i[:,:,1]==i[:,:,0]).long())
     assert role(x).tolist()==[[0,0,1,2,0,1]]
     assert torch.equal(role(x),role(10-x))
+
+def test_program_composition():
+    import numpy as np
+    from stage2.dictionary import exact
+    from .reuse import run,compile_maps
+    for k in (0,2,3,4):
+        T=exact(k);a=len(T)
+        x=np.random.default_rng(2).integers(a,size=(64,128))
+        gold=run(T,x)[0]
+        for ids in [np.arange(a**4),np.arange(17),np.array([],dtype=int)]:
+            assert np.array_equal(gold,run(T,x,compile_maps(T,ids))[0])
+
+def test_visible_only():
+    import numpy as np
+    from .evidence import fit,predict
+    x=np.array([[1,0,0,1],[1,1,0,0]])
+    y=np.array([[1,0,-1,1],[0,-1,0,0]])
+    models=fit(x,y)
+    assert sum(sum(a) for a in models[0][0].values())==6
+    a,w,v=predict(models,x,y)
+    assert np.isclose(w.sum(),1.) and (v>0).all() and (v<1).all()
+    y[:,2:]=1
+    b,_,_=predict(models,x,y)
+    assert np.allclose(a.reshape(2,4,7)[:,:3],b.reshape(2,4,7)[:,:3])
+
+def test_rule_library():
+    from .identify import hypotheses,data,np
+    r=np.random.default_rng(8511)
+    for first in [False,True]:
+        for mirror in [False,True]:
+            values=np.arange(4)+330
+            x,y=data(r,128,12,mirror,values,r.permutation(4),first)
+            h=hypotheses(x,values)
+            assert h.shape==(128,96) and (h==y[:,None]).all(0).any()
+            x[x<300]+=500
+            assert np.array_equal(h,hypotheses(x,values))
+
+def test_repair_boundaries():
+    from .repair import repair
+    c=torch.tensor([[0.,0.],[1.,0.]])
+    h=torch.tensor([[[0.,0.],[.1,0.],[.5,0.],[1.,0.]]])
+    v,flag,edits=repair([None,None,None,h],[c])
+    assert flag==.5 and edits==.25
+    assert v[-1][0,:,0].tolist()==[0.,0.,.5,1.]
+
+def test_route_fixed_equivalence():
+    torch.manual_seed(521)
+    a=make('Random',48,2,128)
+    torch.manual_seed(521)
+    b=make('Route',48,2,128)
+    x=torch.randint(8,(3,16))
+    torch.testing.assert_close(a(x)[0],b(x)[0])
+    assert not a.blocks[0].control.requires_grad and b.blocks[0].control.requires_grad
