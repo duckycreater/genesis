@@ -1,0 +1,11 @@
+{
+  "module": "study",
+  "exit": 0,
+  "args": [
+    "struct",
+    "role"
+  ],
+  "seconds": 24.4855614,
+  "revision": "f4c5478460260840f8fa0bf6ebd2e68785d1c246",
+  "cloud_usd": 0
+}
