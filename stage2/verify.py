@@ -79,5 +79,7 @@ def verify():
     assert (a[a.method=='pred'].set_index('model').correct_cells==e[e.model.str.contains('-N-')].set_index('model').correct_cells).all()
     print('Horizon arrays, finite actions and extraction controls OK')
 
-if __name__=='__main__':verify()
-
+if __name__=='__main__':
+    import sys
+    if len(sys.argv)>1:root=Path(sys.argv[1])
+    verify()

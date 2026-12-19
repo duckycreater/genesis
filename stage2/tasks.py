@@ -91,4 +91,3 @@ def build(seed,steps=None):
     pair=tuple(np.concatenate(z,1) for z in zip(*batches))
     fp=sha(b''.join(q.tobytes() for xy in [pair,*dev.values()] for q in xy))
     return pair,dev,fp
-

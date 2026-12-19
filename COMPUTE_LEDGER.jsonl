@@ -29,3 +29,4 @@
 {"stage": 2, "dir": "results/s2/table-pilot", "cloud_usd": 0, "device": "CPU", "task": "table-pilot", "elapsed_s": 3.8587363000260666, "runs": 4, "steps": 640, "targets": 20480, "product_flops": 9584640}
 {"stage": 2, "dir": "results/s2/tables", "cloud_usd": 0, "device": "CPU", "task": "tables", "elapsed_s": 27.59538509999402, "runs": 150, "steps": 24000, "targets": 2380800, "product_flops": 934225920}
 {"stage": 2, "task": "Tests, preparation and review", "cloud_usd": 0, "elapsed_s": null, "note": "39-test pass 16.85 s, prior 38-test pass 16.22 s. Initial fixture failures, partial reruns, hashing, preprocessing, analysis, rendering, CPU and system energy incompletely metered. Intervals can overlap."}
+{"stage": 2, "task": "Final regression after rerun path support", "elapsed_s": 13.84, "tests_passed": 39, "device": "CPU and RTX4060Laptop", "cloud_usd": 0, "note": "Additional artifact validation untimed. No training."}

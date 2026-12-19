@@ -124,6 +124,7 @@ def horizon():
     fig.savefig(base/'horizon.png',dpi=125)
 
 if __name__=='__main__':
+    if len(sys.argv)>2:base=Path(sys.argv[2])
     df,r=collect(['pilot','mixed']+(['language'] if 'lm' in sys.argv else []))
     analyze(df);horizon()
     if 'lm' in sys.argv:

@@ -42,7 +42,7 @@ def binding(folder):
     # New counterfactual cases. Last queried write and one unrelated write are changed separately.
     with (folder/'binding.csv').open('x',newline='') as f:
         w=csv.writer(f);w.writerow('kind seed split index age queried_writes correct change_both unrelated_both change_detected'.split())
-        for p in sorted(Path('results/s2/mixed').glob('*-???.json')):
+        for p in sorted((folder.parent/'mixed').glob('*-???.json')):
             net=load_model(p)
             for split in ['iid','ood']:
                 a,b=dev['bind_'+split]

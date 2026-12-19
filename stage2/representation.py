@@ -20,7 +20,7 @@ def run(root):
     with (root/'readout.csv').open('x',newline='') as f:
         w=csv.writer(f)
         w.writerow('kind seed domain lag examples accuracy majority_accuracy participation_ratio'.split())
-        for path in sorted(Path('results/s2/language').glob('*-???.json')):
+        for path in sorted((root.parent/'language').glob('*-???.json')):
             r=json.loads(path.read_text())
             ck=path.with_suffix('.pt')
             assert digest(ck)==r['checkpoint']

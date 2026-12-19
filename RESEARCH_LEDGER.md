@@ -1,5 +1,15 @@
 # Research decisions · 19 December 2026
 
+## Stage 2 decision
+
+**INCONCLUSIVE. G1 open.** The original 44 completed local checkpoints reproduced their final development metrics exactly. Selector tie ambiguity is bounded. Original Genesis archive reproduction remains blocked. The [audit](stage2/AUDIT.md) records what was verified.
+
+Reject long-horizon robustness for the raw N recurrence. All three prefix-trained models encoded an exact finite S3 action at class prototypes. At length 1,024, replacing the first-layer state after each step raised endpoint accuracy from 17.0% to 100%, with 93.6% exact paths. Terminal-only training and cluster extraction supply counterexamples. At 256 distinct examples per fit, a supplied finite basis and stochastic dictionary recovered 15 of 15 task-seed tables versus 9 of 15 for free matrices. Autonomous discovery remains unresolved.
+
+N led the non-S3 synthetic macro at equal inputs and estimated arithmetic work, then lost at equal wall time. It also regressed on language and code. Keep the simpler controls. No escalation to general scaling. See the [full decision packet](stage2/REPORT.md), [operator analysis](stage2/OPERATORS.md), [timing and run registry](results/s2/runs.csv) and [current gate status](CURRENT_STATE.md).
+
+## Stage 1 record
+
 ## H1 · Does a noncommuting transition help learn order?
 
 **INCONCLUSIVE for promotion. Retain N as a specialized control.** All three seeds show a large effect on short S3 programs. Strong seed dependence at greater lengths and a loss on language argue against scaling this model.

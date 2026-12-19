@@ -121,4 +121,3 @@ def main(root):
         print(name,vals[:,:,0].mean(0),flush=True)
 
 if __name__=='__main__':main(Path(sys.argv[1]))
-
