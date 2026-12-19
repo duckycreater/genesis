@@ -55,3 +55,12 @@ def test_control_gradient():
         w.add_(1e-5*d);a=f()
         w.sub_(2e-5*d);b=f()
         torch.testing.assert_close((a-b)/2e-5,(grad*d).sum(),atol=1e-8,rtol=1e-6)
+
+def test_rename_invariant_controller():
+    from .relations import edges
+    x=torch.tensor([[4,5,4,4,8,5]])
+    def role(x):
+        i=edges(x,x>0,x<0,6)
+        return (i[:,:,1]>0).long()*(1+(i[:,:,1]==i[:,:,0]).long())
+    assert role(x).tolist()==[[0,0,1,2,0,1]]
+    assert torch.equal(role(x),role(10-x))

@@ -1,0 +1,12 @@
+mixed B01 4.0
+mixed A 4.8
+mixed Hard 5.5
+mixed Follow 6.2
+mixed Random 6.8
+mixed Route 8.9
+language B01 11.8
+language A 12.5
+language Hard 13.2
+language Follow 13.8
+language Random 14.6
+language Route 17.3

@@ -4,7 +4,7 @@ from torch import nn
 from torch.nn import functional as F
 from stage3.memory import make as baseline
 
-kinds=('Route','Uniform','Random','Follow')
+kinds=('Route','Uniform','Random','Follow','Role')
 
 def edges(ids,v,r,n):
     # old tokens crossed by a reset must not be read
@@ -32,6 +32,8 @@ class Relation(Model):
         self.embed,self.blocks,self.norm=base.embed,base.blocks,base.norm
         self.kind=kind
         for layer in self.blocks:
+            if kind=='Role':
+                layer.roles=nn.Parameter(torch.randn(3,3)*(.2/d**.5))
             if kind in ['Route','Random']:
                 w=torch.empty(3,d)
                 nn.init.xavier_uniform_(w)
@@ -66,7 +68,11 @@ class Relation(Model):
                 vals=gather(bank,idx)
                 if self.kind=='Uniform':read=vals.mean(2)
                 else:
-                    w=F.linear(z,layer.control).softmax(-1)
+                    if self.kind=='Role':
+                        # No content supplied to the selector. Match absent, remote or adjacent.
+                        role=(idx[:,:,1]>0).long()*(1+(idx[:,:,1]==idx[:,:,0]).long())
+                        w=F.embedding(role,layer.roles*z.size(-1)**.5).softmax(-1)
+                    else:w=F.linear(z,layer.control).softmax(-1)
                     read=(vals*w[...,None]).sum(2)
             x=x+layer.out(v+g.sigmoid()*read)
             l,r=layer.up(layer.norm2(x)).chunk(2,-1)

@@ -13,6 +13,7 @@ def products(net,c,kind,last):
     for block in net.blocks:
         mac+=t*sum(p.numel() for p in block.parameters() if p.ndim==2 and p is not getattr(block.mix,'center',None))
         if kind in ['Random','Route','Uniform']:mac+=t*3*d
+        if kind=='Role':mac+=t*(3*d-9)
         if kind=='Random':mac+=t*3*d
         if kind=='B01':mac+=d*t*(t+1)
         elif kind in ('S','A'):mac+=d*(2*pairs+t)
@@ -106,7 +107,7 @@ def fit(root,mode,kind,seed,c,raw,dev,fp):
 def run(root,mode):
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32=False
-    models=cfg['models']
+    models=['Role'] if 'role' in sys.argv else cfg['models']
     # Shared runtime warmup to avoid charging library loading only to the first trial.
     warm=make('B01',32,1,128).cuda()
     opt=optimizer(warm,.001)
