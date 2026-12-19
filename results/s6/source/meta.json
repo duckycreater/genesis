@@ -1,0 +1,72 @@
+{
+  "records": [
+    {
+      "seed": 701,
+      "family": "dot",
+      "sha": "b745973580217bcd710ae99aa2d314996b60a8dfb7d955f7b5c3ce68541cbaf4",
+      "rank": 4,
+      "ns": 4228200,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    },
+    {
+      "seed": 701,
+      "family": "sum",
+      "sha": "9ce925071ccc2272eff121149b2cf0f0d7b94cd62136398e5f5be4eb24536a07",
+      "rank": 4,
+      "ns": 1251900,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    },
+    {
+      "seed": 709,
+      "family": "dot",
+      "sha": "dc6132a6cc6d85b63cbf47ab5704616cd8115f25615afca77b629a91188c2669",
+      "rank": 4,
+      "ns": 1222400,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    },
+    {
+      "seed": 709,
+      "family": "sum",
+      "sha": "1a94ffd59b23384c9ca9ada0812e71f327148846fa2db89d394f7a5bb1530c2f",
+      "rank": 4,
+      "ns": 1421100,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    },
+    {
+      "seed": 719,
+      "family": "dot",
+      "sha": "0397fb76930f3d7a22e0521e80b719387f7c8ab333adfe6283b99461951162fc",
+      "rank": 4,
+      "ns": 1231300,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    },
+    {
+      "seed": 719,
+      "family": "sum",
+      "sha": "a7655fae4729a1c11b86a6b08c50b017715da10e64bf913f543b13f6ef63241d",
+      "rank": 4,
+      "ns": 1955000,
+      "bytes": 896,
+      "bank_bytes": 2240,
+      "examples": 960,
+      "ops": 2467440
+    }
+  ],
+  "seconds": 0.037645500000000005,
+  "revision": "a2a8fc05078c6b0a3523335409a52348a9e49e21"
+}
