@@ -1,0 +1,9 @@
+{
+ "seeds":[401,409,419], "pilot":397,
+ "models":["B01","A","Delay","Soft","Hard"],
+ "purpose":"Development only. No promotion. All new neural trials from scratch. No test scoring.",
+ "lm":"Use Stage 1 64-token English and code configuration with 120 updates. 20 updates for pilot. Compare NLL per domain at equal tokens, approximate products, synchronized steps and elapsed seconds including setup and validation. Include all address learning and lookup.",
+ "struct":{"steps":320,"batch":128,"context":16,"vocab":128,"d":48,"depth":2,"lr":0.001,"checkpoints":[0,40,80,160,240,320]},
+ "stop":"Stop nonfinite or correctness failures. Exclude a candidate after the pilot if both losses exceed both controls by 0.3 nats and it trains at less than half the speed of the faster control. No broad tuning.",
+ "mechanisms":"Causal Transformer control and positive recurrence versus gated delayed value, normalized address overlap between current and previous tokens with prefix outer-product accumulation, or straight-through hard addresses. Soft/Hard use 8 learned addresses and shared key/query projection."
+}
