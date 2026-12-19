@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Program Files\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\GENE\stage2\horizon.py", line 123, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]))
+  File "E:\GENE\stage2\horizon.py", line 87, in main
+    proto,rho,summary=algebra(net,r['config'],r['seed'])
+  File "C:\Users\MINHDUC\AppData\Roaming\Python\Python310\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "E:\GENE\stage2\horizon.py", line 61, in algebra
+    d=dict(identity=rel(step(0,ref),ref),
+  File "E:\GENE\stage2\horizon.py", line 52, in step
+    def step(j,h):return apply(a[j],h)+u[j]
+  File "E:\GENE\models.py", line 9, in apply
+    return a*x if x.ndim==a.ndim else (a@x.unsqueeze(-1)).squeeze(-1)
+RuntimeError: The size of tensor a (4) must match the size of tensor b (16) at non-singleton dimension 1

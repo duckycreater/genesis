@@ -49,7 +49,7 @@ def algebra(net,c,seed):
     y=torch.LongTensor(train[1][idx,-1])-8
     proto=torch.stack([z[y==i].mean(0) for i in range(6)])
     ref=proto.view(6,16,4)
-    def step(j,h):return apply(a[j],h)+u[j]
+    def step(j,h):return apply(a[j][None],h)+u[j]
     rel=lambda l,r:float((l-r).norm()/ref.norm())
     ids=torch.tensor(table,dtype=torch.long)
     inv=(ids==0).long().argmax(-1)
@@ -121,3 +121,4 @@ def main(root):
         print(name,vals[:,:,0].mean(0),flush=True)
 
 if __name__=='__main__':main(Path(sys.argv[1]))
+
