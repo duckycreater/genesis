@@ -31,7 +31,7 @@ def update(net,opt,x,y,i,c,last=False):
     loss=F.cross_entropy(z.flatten(0,1),y.flatten(),reduction='sum')/n
     if not torch.isfinite(loss):raise ArithmeticError('nonfinite loss')
     loss.backward()
-    norm=torch.nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
+    norm=torch.nn.utils.clip_grad_norm_(net.parameters(),c.get('clip',1.),error_if_nonfinite=True)
     t=i/c['steps']
     factor=t/.05 if t<=.05 else .55+.45*math.cos(math.pi*(t-.05)/.95)
     for group in opt.param_groups:group['lr']=factor*c['lr']

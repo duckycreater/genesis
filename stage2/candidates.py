@@ -30,7 +30,21 @@ class Transition(State):
         a=torch.where(valid[...,None,None,None],a,eye)
         return a.masked_fill(reset[...,None,None,None],0.),u*valid[...,None,None]
 
+class Attenuated(State):
+    def factors(self,x,valid,reset):
+        a,u=super().factors(x,valid,reset)
+        return torch.where(valid[...,None,None,None],a*.25,a),u
+
 def make(kind,d=48,depth=2,vocab=96,match=True):
+    if kind in ('Ncap','Nloose'):
+        assert not match
+        model=make('N',d,depth,vocab,False)
+        if kind=='Ncap':
+            for block in model.blocks:
+                mixer=Attenuated(d,'N')
+                mixer.load_state_dict(block.mix.state_dict())
+                block.mix=mixer
+        return model
     custom=kind in ('Center','Map')
     model=Model('A' if custom else kind,d,depth,vocab)
     for block in model.blocks:

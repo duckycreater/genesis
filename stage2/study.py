@@ -16,7 +16,7 @@ def products(net,c,kind,last):
         elif kind in ('S','A'):mac+=d*(2*pairs+t)
         else:
             mac+=d*(20*pairs+4*t)
-            if kind in ('Center','N'):mac+=16*t*d
+            if kind in ('Center','N','Ncap','Nloose'):mac+=16*t*d
             if kind in ('Center','Map'):mac+=4*t*d
     return 6*c['batch']*(mac+d*c['vocab']*(1 if last else t))
 
@@ -108,7 +108,7 @@ def run(root,mode):
     torch.backends.cuda.matmul.allow_tf32=False
     c=cfg.copy();seeds=c['seeds'];models=c['models']
     if mode=='lm':
-        c=protocol['lm'].copy();seeds=[103,211];models=['B01','A','N','Center']
+        c=protocol['lm'].copy();seeds=[103,211];models=['B01','A','N','Center','Ncap','Nloose']
         c.update(models=models,seed=seeds,manifest=digest(Path('DATA_MANIFEST.json')))
     elif mode=='pilot':
         seeds=[101]
@@ -120,6 +120,6 @@ def run(root,mode):
             fp=sha(b''.join(z.tobytes() for xy in [pair,*dev.values()] for z in xy))
         else:pair,dev,fp=build(seed,c['steps'])
         order=models[i:]+models[:i]
-        for kind in order:fit(root,mode,kind,seed,c,pair,dev,fp)
+        for kind in order:fit(root,mode,kind,seed,dict(c,clip=1e6 if kind=='Nloose' else 1.),pair,dev,fp)
 
 if __name__=='__main__':run(Path(sys.argv[1]),sys.argv[2])

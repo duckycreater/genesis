@@ -93,3 +93,31 @@ def test_gradcheck(kind):
     x=torch.randn(1,3,8,dtype=torch.float64,requires_grad=True)
     ok=torch.ones((1,3),dtype=torch.bool)
     assert torch.autograd.gradcheck(lambda v:layer(v,ok,~ok,None,False)[0],(x,))
+
+def test_attenuation():
+    torch.manual_seed(103)
+    n=make('N',match=False).double()
+    torch.manual_seed(103)
+    cap=make('Ncap',match=False).double()
+    assert all(torch.equal(v,w) for v,w in zip(n.parameters(),cap.parameters()))
+    x=torch.randint(96,(3,8))
+    a,u=n.blocks[0].mix.factors(n.embed(x),x>0,x<0)
+    b,v=cap.blocks[0].mix.factors(cap.embed(x),x>0,x<0)
+    torch.testing.assert_close(a[x>0]/4,b[x>0])
+    torch.testing.assert_close(u,v)
+    torch.testing.assert_close(cap(x)[0],cap(x,serial=True)[0])
+
+def test_tables():
+    from .dictionary import exact,compose,targets
+    for k in range(5):
+        T=exact(k)
+        m=T.shape[1]
+        ops=np.array(list(itertools.product(range(len(T)),repeat=4)))
+        mat=torch.eye(m,dtype=torch.float64)[torch.LongTensor(T)]
+        z=compose(mat,torch.LongTensor(ops))
+        assert np.array_equal(z.argmax(-1).numpy(),targets(T,ops))
+        assert np.array_equal([oracle(np.array([k+1,*(list(row+offsets[k])),85])) for row in ops],targets(T,ops))
+        assert (z.sum(-1)==1).all()
+    # Known right action in the exact S3 representation.
+    for i,j in itertools.product(range(6),repeat=2):
+        assert np.array_equal(table[:,j][table[:,i]],table[:,table[i,j]])
