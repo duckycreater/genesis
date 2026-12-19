@@ -30,7 +30,7 @@ def source(seed,f):
         yield x,sample(rng,f,'related',x)
 
 def encode(rng,name,x):
-    a=np.eye(6);b=np.zeros(6)
+    a=np.eye(6);b=0.0
     if name=='permute':a=a[:,rng.permutation(6)]
     if name=='sign':a=np.diag(rng.choice([-1,1],6))
     if name in ['affine','noisy']:
