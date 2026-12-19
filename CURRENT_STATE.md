@@ -1,61 +1,54 @@
-# Project Genesis · Stage 2 · 19 December 2026
+# Project Genesis · Stage 3 · 19 December 2026
 
-**Overall INCONCLUSIVE. G1 remains open. No flagship accepted.** Local branch `research/stage2` descends from verified `research/stage1` revision `92ae6c7`. Retain N as a state-tracking probe. Do not scale or integrate it. Prioritize whether reliable finite actions can emerge when output labels hide the internal state.
+**INCONCLUSIVE. G1 remains open. No flagship selected.** Local branch `research/stage3` began at `research/stage2`, revision `d11e0e1`. Keep all prior artifacts. No scaling, paid resources, publication or release. The user's pasted requests govern execution. The Word document remains a technical reference.
 
-## Read first
+## Decision
 
-- [Decision packet](stage2/REPORT.md) covers hypotheses, interventions, learning curves, hardware and negative results. [Audit](stage2/AUDIT.md) separates the successful 44-checkpoint evaluation replay from the unresolved Genesis selector and unavailable original archives. [Operator analysis](stage2/OPERATORS.md) contains derivations and prior art.
-- [Requirements and gates](REQUIREMENTS.yaml) remain unchanged. The user's pasted request governs execution. The Word document is a technical reference. [Ledger](RESEARCH_LEDGER.md), [operator contract](CONTRACT.md), [data manifest](DATA_MANIFEST.json), [Stage 1 registry](EXPERIMENT_REGISTRY.jsonl), [Stage 2 GPU registry](results/s2/runs.csv), [CPU table fits](results/s2/tables/curves.csv) and [compute ledger](COMPUTE_LEDGER.jsonl) retain provenance. Previous state and historical replay commands are available with `git show 92ae6c7:CURRENT_STATE.md`.
-- **Central finding.** Prefix-trained N decoded all 36 S3 transitions for each of three seeds. At length 1,024, raw final accuracy was 17.0%. Replacing the first-layer state with the decoded center at every step raised it to 100%, with 93.6% of entire paths correct. Training used prefix labels. Unsupervised clustering failed. The table certificate applies to lookup. At equal training time on seven other synthetic tasks, B01 led 57.4% to 34.5%. N regressed on both English and code.
-- **Resources.** One RTX 4060 Laptop GPU, no external cloud or paid expenditure, no deployment. The research runs used random initialization and local data. No test scoring. The fresh extensions at 64 operations are development examples from seed 962017. The reserved original seed family remains sealed. Shared source cache, ignored checkpoints and the probe environment remain on this machine. [System report](results/environment.json) records installed versions. Use installed Python 3.10.0, PyTorch 2.6.0+cu124, NumPy 1.26.4 and PowerShell 7. Selector probes use Python 3.12.13 and NumPy 2.3.5.
+- [Decision packet](stage3/REPORT.md) covers transfer, sample efficiency, language and code, interventions, uncertainty, actual costs and rejection criteria. [Audit](stage3/AUDIT.md) covers six frozen checkpoints, state recovery, predictive partitions, active L*, neural controls and counterexamples. [Formulations and prior art](stage3/MECHANISMS.md) distinguish tested mechanisms from earlier work and untested alternatives.
+- At alternating positions, successor tests recovered six unnamed intermediate classes in all six trained models. The post-hoc fit needed no prediction head, gold labels, transition table or fixed class count. The underlying weights had supervised training. A two-step boundary was selected after inspection. Untrained controls failed. The result does not establish autonomous discovery in open-ended settings.
+- Passive state identification worked on reversible systems but failed on irreversible and delayed ones. Neural pseudo-observations made recovery less reliable. Hard addressing made earlier keys easier to retrieve. Relabeling keys, repeated writes, weak language context use and uncertainty loss defeat the generality claim.
+- Keep B01 as the Transformer control, A as a recurrent comparator and Hard as a retrieval probe. Do not scale N. No mechanism has a demonstrated novelty or overall resource advantage. The next discriminating experiment is adaptation to fresh key alphabets with noisy observations and incompatible overwrite and accumulation requirements, compared with explicit retrieval, filtering and equal-time language baselines.
 
-## Section 54 gate review
+## Evidence and gates
 
-| Gate | Status |
+[Requirements](REQUIREMENTS.yaml), [decision history](RESEARCH_LEDGER.md), [original contract](CONTRACT.md), [source manifest](DATA_MANIFEST.json), [Stage 1 registry](EXPERIMENT_REGISTRY.jsonl), [Stage 2 registry](results/s2/runs.csv), [Stage 3 registry](results/s3/summary2/runs.csv), [paired budgets](results/s3/summary2/matched.csv), [GPU telemetry](results/s3/summary2/meters.csv) and [compute ledger](COMPUTE_LEDGER.jsonl) remain canonical. Previous state files are available through `git show d11e0e1:CURRENT_STATE.md` and `git show 92ae6c7:CURRENT_STATE.md`.
+
+| Section 54 gate | Status |
 |---|---|
-| G0 | Implemented checks pass. [39 tests](results/s2/checks-with-snap.txt) and [artifact checks](results/s2/verification.txt). Formal independent review outstanding. |
-| G1 | **Open.** Two small paired language repeats extend smoke evidence. The stable P0-scale language pilot and formal review remain outstanding. |
-| G2 | **Inconclusive.** No joint fair-cost language, composition and retrieval benefit. D2 section 82 and Genesis section 105 remain unconfirmed. |
-| G3–G7 | **Blocked by earlier gates.** No scaling, main training, deployment, release or rank claim. |
+| G0 | Implemented checks pass. [55 regression tests](results/s3/regression.txt) and [artifact checks](results/s3/check/meta.json). Formal independent review outstanding. |
+| G1 | **Open.** Short three-seed English and code pilots and step parity are available. The stable P0-scale pilot and independent review remain outstanding. |
+| G2 | **Inconclusive.** Performance depends on task and seed. No joint composition, recall and language advantage. D2 section 82 and Genesis section 105 are unconfirmed. |
+| G3–G7 | Blocked by prior gates. No release or ranking claim. |
 
-## Reproduce in PowerShell
+All Stage 3 training was local, from scratch. The six older networks were loaded for diagnostics only. No frozen test scoring, no external provider spend. Original Genesis and D2 archives remain unavailable. The selector tie analysis is an independent reconstruction. [Stage 2 evidence](stage2/REPORT.md) and [historical audit](stage2/AUDIT.md) are unchanged.
 
-Run from E:\GENE. The original cache and exact local Stage 1 checkpoints are required for hash-checked replay. A source checkout alone lacks them. Checkpoint hashes are recorded. A newly trained model must be tracked separately. Unavailable original Genesis and D2 archives prevent running those suites. Do not substitute the public example reconstructions for original code.
+## Reproduction in PowerShell 7
+
+From E:\GENE use the existing Windows environment, Python 3.10.0, PyTorch 2.6.0+cu124, NumPy 1.26.4, scikit-learn 1.3.2, SciPy 1.15.3, pandas, Matplotlib and threadpoolctl. See the [system record](results/environment.json). Source cache and neural .pt checkpoints stay local and are excluded from Git. Exact Stage 1 checkpoint hashes are required for audit, phase, odd and check. The Stage 3 CPU GRU archives are versioned. The matched report requires the sibling raw runs and local checkpoints. No original archive execution is implied.
 
 ```powershell
 git rev-parse HEAD
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
-python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py --tb=short
-python -m stage2.verify results/s2
-```
-
-For a separate rerun, the wrapper takes a new subdirectory name below results/s2. Use one GPU training job at a time. Inspect each exit code before continuing. The selector reads the existing reconstruction under results/stream. The remaining probes operate on Stage 1 checkpoints or sibling directories of this new run.
-
-```powershell
+python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py stage3/test_stage3.py --tb=short
 $tag = 'repeat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-$dest = "results/s2/$tag"
-New-Item -ItemType Directory -Path $dest
-./stage2/run.ps1 "$tag/replay" replay
-New-Item -ItemType Directory -Path "$dest/selector2"
-.probe/Scripts/python -m stage2.selector "$dest/selector2"
-./stage2/run.ps1 "$tag/horizon2" horizon
-python -m stage2.decode "$dest/extract"
-python -m stage2.consolidate "$dest/consolidate"
-./stage2/run.ps1 "$tag/pilot" study pilot
-# Apply the stop criteria in stage2/panel.json before the full panel.
-./stage2/run.ps1 "$tag/mixed" study mixed
-python -m stage2.dictionary "$dest/table-pilot" pilot
-python -m stage2.dictionary "$dest/tables"
-python -m stage2.intervene "$dest/context" context
-python -m stage2.intervene "$dest/binding" binding
-./stage2/run.ps1 "$tag/language" study lm
-python -m stage2.representation "$dest/readout"
-python -m stage2.results lm $dest
-python -m stage2.verify $dest
+$out = "results/s3/$tag"
+New-Item -ItemType Directory -Path $out
+python -m stage3.audit "$out/audit"
+python -m stage3.phase "$out/phase"
+python -m stage3.discovery "$out/discovery"
+python -m stage3.odd "$out/odd"
+./stage3/run.ps1 "$tag/pilot" study pilot
+# Apply stage3/panel.json stop criteria before continuing.
+./stage3/run.ps1 "$tag/language" study lm
+./stage3/run.ps1 "$tag/mixed" study struct
+python -m stage3.probes "$out/probes"
+./stage3/run.ps1 "$tag/bench" bench
+python -m stage3.stress "$out/stress"
+python -m stage3.binary "$out/binary-pilot" pilot
+python -m stage3.binary "$out/binary"
+python -m stage3.extra "$out/extra"
+python -m stage3.report "$out/summary2"
+python -m stage3.check "$out/check"
 ```
 
-[Study protocol](stage2/panel.json) and [trainer](stage2/study.py) define the panel and follow-ups. Stage 2 raw trial JSON carries the Git revision observed at trial start. Wrapper JSON records the revision at exit. Other diagnostics were committed during some sweeps. The paired trainer entered at `f3f20e6`, the language interventions at `32e8b1e`, the state replacement at `93ad58b`, and the checked data bundle at `9e9347e`. Timing and hash values of regenerated files can vary. Compare metrics and logged configurations.
-
-## Next decision
-
-Test finite-state recovery with aliased output labels, more latent states than answers, hidden initial conditions and fresh held-out compositions. Include unrestricted and stochastic controls with identical information and count extraction overhead. Require evidence on unseen grammars and stable multi-source language and code before revisiting generality. Keep the earlier FP32 gradient failures, step-zero dtype failure, initial CPU broadcast error and selector mismatch in the record. No independent reviewer has signed off.
+Use one training process on the GPU at a time and inspect exit codes. [Registered pilot and neural comparison](stage3/panel.json) entered at `c905f8f`. The structural generator entered at `1c8f52f`, the alternating extraction at `2864824`, and the binary control at `52e2103`. Raw JSON records the revision at trial start and wrapper JSON records the revision at exit. Other work was committed while jobs ran. Discovery and follow-up ablations are exploratory. Timings and hashes of new runs will differ. Keep the truncated language meter record, [initial reporting failure](results/s3/summary/failure.txt) and the corrected summary separately.

@@ -77,3 +77,45 @@ def test_structural():
         past.update(map(tuple,a))
     for a,b in [(x.reshape(-1,16),y.reshape(-1,1)),*dev.values()]:
         assert np.array_equal(np.array([answer(row) for row in a])+110,b[:,0])
+
+def test_belief():
+    import itertools,numpy as np
+    from .stress import posterior
+    obs=np.array([[0,1,1,0],[1,1,0,1]])
+    out,rate=posterior(obs,.08,.24,2)
+    assert rate==0
+    for i,row in enumerate(obs):
+        for t in range(1,5):
+            poss=list(itertools.product([0,1],repeat=t))
+            w=np.array([.5*np.prod([.92 if a==b else .08 for a,b in zip(z,z[1:])])*
+                      np.prod([.76 if a==b else .24 for a,b in zip(z,row)]) for z in poss])
+            assert abs(out[i,t-1]-np.average([z[-1] for z in poss],weights=w))<1e-10
+
+def test_tree_order():
+    from .binary import Predictor,words
+    net=Predictor()
+    logits=net.tree(5)
+    for v,w in zip(logits,words(5)):
+        h=torch.zeros(1,32)
+        for op in w:h=net.cell(torch.eye(2)[int(op):int(op)+1],h)
+        torch.testing.assert_close(net.read(h).squeeze(),v)
+
+def test_independent_oracle():
+    from .audit import oracle,np
+    from train import labels
+    x=np.random.default_rng(19).integers(6,size=(192,128))
+    assert np.array_equal(oracle(x)[:,-1],labels(x))
+
+def test_memory_formula():
+    from .memory import Memory
+    for kind in ['Soft','Hard']:
+        block=Memory(16,kind).double()
+        x=torch.randn(4,11,16,dtype=torch.double)
+        v,g,p=block.project(x).split((16,16,8),-1)
+        k=block.address(p)
+        torch.testing.assert_close(k.sum(-1),torch.ones_like(g[:,:,0]))
+        if kind=='Hard':assert ((k==0)|(k==1)).all()
+        for t in range(11):
+            dot=(k[:,:t]*k[:,t:t+1]).sum(-1)
+            read=(dot[...,None]*v[:,1:t+1]).sum(1)/(1+dot.sum(1,keepdim=True))
+            torch.testing.assert_close(block.dense(x,None)[0][:,t],v[:,t]+g[:,t].sigmoid()*read)

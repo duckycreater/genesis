@@ -1,5 +1,13 @@
 # Research decisions · 19 December 2026
 
+## Stage 3 decision
+
+**INCONCLUSIVE. G1 open. No scaling.** The [state audit](stage3/AUDIT.md) reproduced all original prefix-trained tables. Recovering intermediate states by successor tests exposed a two-phase code even in terminal-only models. An unknown-count fit recovered all six systems using training hidden states without reading the head. Prior label supervision, phase selection and dependence on the alphabet limit this result.
+
+Direct fitting on binary observations tied the successful neural extractions. Many-to-one actions, rare delayed events, noise and extrapolated pseudo-observations caused failures. Hard routing transferred across task tags and failed on novel key IDs. At common elapsed budgets its small mean structural lead reversed on two of three seeds. The Transformer led English and code at equal inputs. Compulsory quantization damaged filtering. Retain the diagnostic controls. No novel general-purpose principle has been established.
+
+Read the [Stage 3 packet](stage3/REPORT.md), [mechanism review](stage3/MECHANISMS.md) and [canonical state](CURRENT_STATE.md).
+
 ## Stage 2 decision
 
 **INCONCLUSIVE. G1 open.** The original 44 completed local checkpoints reproduced their final development metrics exactly. Selector tie ambiguity is bounded. Original Genesis archive reproduction remains blocked. The [audit](stage2/AUDIT.md) records what was verified.

@@ -1,0 +1,1 @@
+Max CPU vs GPU log loss error 1.9073486328125e-06 Max accuracy gap 7.45058065243498e-09
