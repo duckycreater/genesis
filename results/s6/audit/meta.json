@@ -1,0 +1,42 @@
+{
+  "parts": {
+    "rows": 2304,
+    "hash": "c71381c69007e1369b0b918ccd9455c7184d195789ab3fca63e8d00893a4261f"
+  },
+  "prior": {
+    "rows": 864,
+    "hash": "2521836be5080222000ba5eae85801c45b8e2b550bc126244b889cd65a5223f7"
+  },
+  "sources": {
+    "AGENTS.md": "cf2ee56483012d33b813f67c44d4728ada34e1d2f79f50c8d9c112ea11f4753e",
+    "COMPUTE_LEDGER.jsonl": "ed39f8aa5cf6554768d0b6fcf33ebb75559bf7688630ba13e770c5c238c9d9ba",
+    "CONTRACT.md": "84f443fa210531f76a23855229b16f795f635e92c1f9f94601fad4e1fe1110c2",
+    "CURRENT_STATE.md": "e5017452485748a86865f1ac95362968b40ceca0de53a6ff2b551e999fed2eea",
+    "EXPERIMENT_REGISTRY.jsonl": "f466d6b87dd98ed28e8eac5a9ed587f1c91dad419cc4c1a53b08bc6efab8380e",
+    "GPU_LEDGER.jsonl": "d1057064f7ac4ad0e490155a2b6efad7cd7055d69361615d4cfb6b543001691f",
+    "REQUIREMENTS.yaml": "000e7dc4cb2074e3da99f305e6d583f1a517fe83c0b46b39d36cbb20c272d4ca",
+    "RESEARCH_LEDGER.md": "802c9bb11711aecaa41a66a7269def92c6d6b64eb6557093e34a20470a93b19f",
+    "prior_art.csv": "6f2e7fb5454b972dba950a789be37502d401f08d848822c62d006b9bf4fc2485",
+    "protocol.json": "b1edca09d5d2d381d4637097643ef4be746b80359353aaaafadc56b1c7992dd1",
+    "stage2/AUDIT.md": "044192ce698eff689266942cb01375c0b1531dc0d487337f4cb2af9fe941a401",
+    "stage2/OPERATORS.md": "0dbae55da5420f95653bfdfca845a6570b63918ca4c655b86ac30d5efd510156",
+    "stage2/REPORT.md": "70446ab3f63e8a07bd1b63eef501eae841af49769efc3ecdb107a46d1a99e7f6",
+    "stage2/panel.json": "3f757f5833baaac9218afc14fcdfadf8dfd4ffe5f602789613e8ceb66403a4d3",
+    "stage3/AUDIT.md": "bf3a0c887e8186fd0c636423ad4d458befca1710b7fbebf5546444889efffac7",
+    "stage3/MECHANISMS.md": "5de97d724cf14ea326c31d679e5bc34f28035ca333843091ffeac92ee832bff9",
+    "stage3/REPORT.md": "fcd559002c5c2e05f88d3124781d512a9f07e54a1776f579c31ddba89756386b",
+    "stage3/panel.json": "2f849a6a1c8893f12882f45110384c1a869beceb0b90afd31185076c403da1c0",
+    "stage4/CONTRACT.md": "f3355f9c2a489052191eff849335f52a35a7bbe73a58b3ede0de9eb4c1f5634b",
+    "stage4/FOLLOWUP.md": "529eef85edbccc85927769d3d585d40b4409c5459c08f55850d406fa86cf0a53",
+    "stage4/REPORT.md": "5ff79bdf4eeb7e8fd95181a312c2dac418448d5501af41d4ff401e20eab3e379",
+    "stage4/SCREEN.md": "32a372dabdca64a65dfd212a72db79ca90a9721a4b0e1768020b98ea7f307e65",
+    "stage4/panel.json": "bbbca727e68642ff6e57ea4ebb323662147b269afe9f5a7f5464e5408ee75592",
+    "stage5/CHALLENGE.md": "d2d7a82d939511445468dc68d882f5169e18ec72e7a31dcf23e780903084ae59",
+    "stage5/CONTRACT.md": "38d7f85d032680c3b1b3932601ba35488e1b25f004fde58beacc67a446f8abaa",
+    "stage5/PLAN.md": "3ba2fe435b00d45bc388fa281e989874d1843e40f2d5cb399aa904c1932def77",
+    "stage5/REPORT.md": "db1e8f9aa2e04b80c36358b25bed88e069bb0e41f2b199b7a59d0d662ed48430",
+    "stage5/REVIEW.md": "46b75499122be2d7f2e6419b5d15c1fe53d49737fb21343af0c17739b0c2f1ba"
+  },
+  "spec": "8de3d0453c4dc82d2e2a5728c80064323b41fed4465d01a15f50669bdd615483",
+  "seconds": 1.6111017999937758
+}
