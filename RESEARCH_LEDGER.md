@@ -1,5 +1,13 @@
 # Research decisions · 19 December 2026
 
+## Stage 4 decision
+
+**INCONCLUSIVE. G1 open. No scaling.** The [research screen](stage4/SCREEN.md) admitted finite composition, relational selection and predictive histories to controlled tests. [Operator contracts](stage4/CONTRACT.md) describe the assumptions. The [decision packet](stage4/REPORT.md) records all fifteen findings and the adversarial reassessment. [Stage 4 registry](results/s4/report/runs.csv) covers 56 fits. [CPU replay](results/s4/report/replay.csv) reproduced 448 development scores.
+
+Follow solved both renamed-key probes but fell to 23.4% on reversed binding. A dictionary solved the original layout without training. Removing the two retrieval families reversed the structural lead. Retain simple controls and reject general adoption of the learned router. Reuse paid for repeated blocks only. Short histories and uncertain mixtures helped under limited evidence but valid substitutions defeated automatic repair. Uniform led at a short elapsed language budget while B01 and A led at equal inputs. No foundational novelty established.
+
+Next test partial, conflicting evidence under joint changes of layout and names. Measure whether the system can abstain when no supported rule fits and transfer to real code scopes. No change to the canonical gates or frozen evaluations.
+
 ## Stage 3 decision
 
 **INCONCLUSIVE. G1 open. No scaling.** The [state audit](stage3/AUDIT.md) reproduced all original prefix-trained tables. Recovering intermediate states by successor tests exposed a two-phase code even in terminal-only models. An unknown-count fit recovered all six systems using training hidden states without reading the head. Prior label supervision, phase selection and dependence on the alphabet limit this result.

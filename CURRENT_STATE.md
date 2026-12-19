@@ -1,54 +1,56 @@
-# Project Genesis · Stage 3 · 19 December 2026
+# Project Genesis | Stage 4 | 19 December 2026
 
-**INCONCLUSIVE. G1 remains open. No flagship selected.** Local branch `research/stage3` began at `research/stage2`, revision `d11e0e1`. Keep all prior artifacts. No scaling, paid resources, publication or release. The user's pasted requests govern execution. The Word document remains a technical reference.
+**INCONCLUSIVE. G1 remains open. No architecture promoted.** Local branch `research/stage4` began at `research/stage3` revision `0fe1264`. Section 54 of the V4.0 reference remains the gate definition. The pasted Stage 4 request governs this investigation. All prior experiments remain intact. See `git show 0fe1264:CURRENT_STATE.md` for the preceding state.
 
-## Decision
+## Decision and next actions
 
-- [Decision packet](stage3/REPORT.md) covers transfer, sample efficiency, language and code, interventions, uncertainty, actual costs and rejection criteria. [Audit](stage3/AUDIT.md) covers six frozen checkpoints, state recovery, predictive partitions, active L*, neural controls and counterexamples. [Formulations and prior art](stage3/MECHANISMS.md) distinguish tested mechanisms from earlier work and untested alternatives.
-- At alternating positions, successor tests recovered six unnamed intermediate classes in all six trained models. The post-hoc fit needed no prediction head, gold labels, transition table or fixed class count. The underlying weights had supervised training. A two-step boundary was selected after inspection. Untrained controls failed. The result does not establish autonomous discovery in open-ended settings.
-- Passive state identification worked on reversible systems but failed on irreversible and delayed ones. Neural pseudo-observations made recovery less reliable. Hard addressing made earlier keys easier to retrieve. Relabeling keys, repeated writes, weak language context use and uncertainty loss defeat the generality claim.
-- Keep B01 as the Transformer control, A as a recurrent comparator and Hard as a retrieval probe. Do not scale N. No mechanism has a demonstrated novelty or overall resource advantage. The next discriminating experiment is adaptation to fresh key alphabets with noisy observations and incompatible overwrite and accumulation requirements, compared with explicit retrieval, filtering and equal-time language baselines.
+[Decision packet and challenge analysis](stage4/REPORT.md) · [Stage 1–3 synthesis, research review and candidate dispositions](stage4/SCREEN.md) · [Operator contracts](stage4/CONTRACT.md) · [Development panel](stage4/panel.json) · [Exploratory follow-up](stage4/FOLLOWUP.md) · [Decision history](RESEARCH_LEDGER.md)
 
-## Evidence and gates
+1. Keep the Transformer B01 and recurrent A as broad controls. Retain Follow as a simple retrieval probe, Role for the effect of removing token content from routing, and Uniform for language speed. Reject a general architecture claim. Removing recall and binding from the shifted tasks reverses the apparent advantage. No evidence warrants combining the mechanisms or scaling them.
+2. Next test whether partial evidence identifies an unfamiliar binding rule. Change names and layout jointly, include conflicting evidence and rules outside the candidate set, and measure abstention, prediction loss, examples and update time. Compare explicit lookup, delta memory, a finite rule library, Follow and B01. Reserve naturally occurring nested code scopes for development transfer. This is a proposal. No score has been recorded for this joint test.
+3. Keep frozen evaluations sealed. No scaling, release, publication or cloud spending. All 56 Stage 4 trials began from random weights on the local laptop. External cloud spend remains USD 0. The original Genesis and D2 archives remain unavailable.
 
-[Requirements](REQUIREMENTS.yaml), [decision history](RESEARCH_LEDGER.md), [original contract](CONTRACT.md), [source manifest](DATA_MANIFEST.json), [Stage 1 registry](EXPERIMENT_REGISTRY.jsonl), [Stage 2 registry](results/s2/runs.csv), [Stage 3 registry](results/s3/summary2/runs.csv), [paired budgets](results/s3/summary2/matched.csv), [GPU telemetry](results/s3/summary2/meters.csv) and [compute ledger](COMPUTE_LEDGER.jsonl) remain canonical. Previous state files are available through `git show d11e0e1:CURRENT_STATE.md` and `git show 92ae6c7:CURRENT_STATE.md`.
-
-| Section 54 gate | Status |
+| Section 54 gate | Evidence |
 |---|---|
-| G0 | Implemented checks pass. [55 regression tests](results/s3/regression.txt) and [artifact checks](results/s3/check/meta.json). Formal independent review outstanding. |
-| G1 | **Open.** Short three-seed English and code pilots and step parity are available. The stable P0-scale pilot and independent review remain outstanding. |
-| G2 | **Inconclusive.** Performance depends on task and seed. No joint composition, recall and language advantage. D2 section 82 and Genesis section 105 are unconfirmed. |
-| G3–G7 | Blocked by prior gates. No release or ranking claim. |
+| G0 | Implemented checks PASS. [73 tests](results/s4/tests.txt) and [448 CPU score checks](results/s4/report/replay.csv) passed. Formal independent review is outstanding. |
+| G1 | OPEN / INCONCLUSIVE. Short three-seed development runs and numerical checks are available. Stable P0-scale training, documented tiny-set overfit evidence for the candidate and independent review remain outstanding. |
+| G2 | INCONCLUSIVE. No joint language, code, composition and recall gain. D2 section 82 and Genesis section 105 remain unconfirmed. |
+| G3–G7 | BLOCKED by earlier gates. |
 
-All Stage 3 training was local, from scratch. The six older networks were loaded for diagnostics only. No frozen test scoring, no external provider spend. Original Genesis and D2 archives remain unavailable. The selector tie analysis is an independent reconstruction. [Stage 2 evidence](stage2/REPORT.md) and [historical audit](stage2/AUDIT.md) are unchanged.
+## Canonical records
+
+[Requirements](REQUIREMENTS.yaml) · [Original contract](CONTRACT.md) · [Source manifest](DATA_MANIFEST.json) · [Compute ledger](COMPUTE_LEDGER.jsonl) · Experiment registries for [Stage 1](EXPERIMENT_REGISTRY.jsonl), [Stage 2](results/s2/runs.csv), [Stage 3](results/s3/summary2/runs.csv) and [Stage 4](results/s4/report/runs.csv). Stage 4 entries include hashes, seeds, revisions, resource counts and paths to raw records. [Curves](results/s4/report/curves.csv), [common budgets](results/s4/report/matched.csv), [thresholds](results/s4/report/thresholds.csv) and [GPU telemetry](results/s4/report/meters.csv) share the trial identifiers.
 
 ## Reproduction in PowerShell 7
 
-From E:\GENE use the existing Windows environment, Python 3.10.0, PyTorch 2.6.0+cu124, NumPy 1.26.4, scikit-learn 1.3.2, SciPy 1.15.3, pandas, Matplotlib and threadpoolctl. See the [system record](results/environment.json). Source cache and neural .pt checkpoints stay local and are excluded from Git. Exact Stage 1 checkpoint hashes are required for audit, phase, odd and check. The Stage 3 CPU GRU archives are versioned. The matched report requires the sibling raw runs and local checkpoints. No original archive execution is implied.
+Run from E:\GENE in the [recorded environment](results/environment.json) with Python 3.10, PyTorch 2.6.0+cu124, NumPy 1.26.4, pandas, Matplotlib and the existing project dependencies. Keep the local corpus and tokenizer cache matching the manifest. All 56 final weight archives (.npz) are versioned. The optimizer checkpoints (.pt) stay local. CPU replay uses the portable archives and original data. The challenge also checks local checkpoint hashes.
 
 ```powershell
 git rev-parse HEAD
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
-python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py stage3/test_stage3.py --tb=short
-$tag = 'repeat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-$out = "results/s3/$tag"
-New-Item -ItemType Directory -Path $out
-python -m stage3.audit "$out/audit"
-python -m stage3.phase "$out/phase"
-python -m stage3.discovery "$out/discovery"
-python -m stage3.odd "$out/odd"
-./stage3/run.ps1 "$tag/pilot" study pilot
-# Apply stage3/panel.json stop criteria before continuing.
-./stage3/run.ps1 "$tag/language" study lm
-./stage3/run.ps1 "$tag/mixed" study struct
-python -m stage3.probes "$out/probes"
-./stage3/run.ps1 "$tag/bench" bench
-python -m stage3.stress "$out/stress"
-python -m stage3.binary "$out/binary-pilot" pilot
-python -m stage3.binary "$out/binary"
-python -m stage3.extra "$out/extra"
-python -m stage3.report "$out/summary2"
-python -m stage3.check "$out/check"
+python -m pytest -q test_core.py test_probes.py stage2/test_stage2.py stage3/test_stage3.py stage4/test_stage4.py --tb=short
+python -m stage4.report "results/s4/check-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 ```
 
-Use one training process on the GPU at a time and inspect exit codes. [Registered pilot and neural comparison](stage3/panel.json) entered at `c905f8f`. The structural generator entered at `1c8f52f`, the alternating extraction at `2864824`, and the binary control at `52e2103`. Raw JSON records the revision at trial start and wrapper JSON records the revision at exit. Other work was committed while jobs ran. Discovery and follow-up ablations are exploratory. Timings and hashes of new runs will differ. Keep the truncated language meter record, [initial reporting failure](results/s3/summary/failure.txt) and the corrected summary separately.
+For a fresh study use a new directory and run one GPU wrapper at a time. Check each pilot against [the stopping rule](stage4/panel.json) before continuing its panel. The Role follow-up was selected after the initial transfer probe. Run timings and energy depend on machine load.
+
+```powershell
+$tag = 'repeat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$out = "results/s4/$tag"
+New-Item -ItemType Directory -Path $out
+./stage4/run.ps1 "$tag/pilot" study pilot
+./stage4/run.ps1 "$tag/language" study lm
+./stage4/run.ps1 "$tag/mixed" study struct
+python -m stage4.reuse "$out/reuse"
+python -m stage4.evidence "$out/evidence"
+python -m stage4.transfer "$out/transfer"
+./stage4/run.ps1 "$tag/bench" bench
+./stage4/run.ps1 "$tag/role/pilot" study -Options @('pilot','role')
+./stage4/run.ps1 "$tag/role/language" study -Options @('lm','role')
+./stage4/run.ps1 "$tag/role/mixed" study -Options @('struct','role')
+python -m stage4.transfer "$out/role/transfer"
+python -m stage4.identify "$out/identify"
+python -m stage4.report "$out/report"
+python -m stage4.repair "$out/repair"
+python -m stage4.challenge "$out/challenge"
+```
